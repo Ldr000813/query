@@ -584,6 +584,58 @@ h1,h2,h3,.bridge p,.lead{text-wrap:balance}
 .trustfig.in .s3{animation:pop .45s cubic-bezier(.3,1.6,.6,1) .4s forwards}
 .trustfig.in .ok{animation:pop .45s cubic-bezier(.3,1.6,.6,1) .8s forwards}
 @media(prefers-reduced-motion:reduce){.fig *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+/* ===== case v3 (story timeline) ===== */
+.tl{position:relative;max-width:820px;margin:0 auto}
+.tl::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brand),#c4cde6)}
+.tl-step{position:relative;display:grid;grid-template-columns:44px 1fr;gap:20px;padding-bottom:56px}
+.tl-step.last{padding-bottom:0}
+.tl-dot{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 6px #fff}
+.tl-dot.ok{background:#1a9b5c}
+.tl-label{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.1em;margin:10px 0 8px}
+.tl-body h3{font-size:clamp(19px,2.2vw,24px);margin:0 0 16px;line-height:1.5}
+.tl-body h3 .hl{display:block}
+.tl-note{font-size:12.5px;color:var(--sub);margin:10px 0 0}
+.av{flex:none;width:40px;height:40px}
+.msg{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}
+.msg.r{flex-direction:row-reverse}
+.bub2{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:15px;line-height:1.6;box-shadow:0 6px 18px rgba(15,27,61,.06);max-width:520px}
+.msg.r .bub2{border-radius:16px 16px 4px 16px;background:#f4f7ff;border-color:#d8e2ff}
+.msg.me .bub2{background:var(--navy);color:#fff;border:none}
+.msg.me .bub2 b{color:var(--accent)}
+.bub2.big{font-size:17px;padding:16px 20px}
+.chat{margin-top:18px;background:var(--bg);border-radius:18px;padding:18px}
+.case3 .cs-kpis{margin:0}
+.case3 .cs-vs{margin-top:0}
+.case3 .cs-flip{margin-top:0}
+.case3 .cs-card{min-height:0}
+.case3 .cs-card b{font-size:17px}
+.case-bars{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.msg.rv{transition-duration:.5s}
+@media(max-width:600px){
+  .tl::before{left:15px}
+  .tl-step{grid-template-columns:32px 1fr;gap:12px;padding-bottom:40px}
+  .tl-dot{width:32px;height:32px;font-size:12px;box-shadow:0 0 0 4px #fff}
+  .tl-label{margin-top:5px}
+  .bub2{font-size:14px;padding:10px 13px}
+  .bub2.big{font-size:15px;padding:13px 15px}
+  .av{width:32px;height:32px}
+  .chat{padding:12px}
+  .case-bars{padding:14px}
+  .case3 .cs-card{padding:18px 56px 18px 18px}
+}
+/* quality v3 */
+.case3 .quality{margin-top:14px;grid-template-columns:1fr;gap:16px}
+.case3 .quality h3{font-size:19px}
+.case3 .deliv2{margin-top:0}
+.case3 .promise{margin-top:0;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:860px){.case3 .promise{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.case3 .promise{grid-template-columns:1fr 1fr}}
+.qstep{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);margin:4px 0 12px}
+.qstep span{display:inline-block;background:var(--brand);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.qstep.rec span{background:#e0475b}
+.qstep.rec span::before{content:"● ";animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.qstep:not(:first-child){margin-top:16px}
 /* ===== modal ===== */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
 .modal-bg{position:absolute;inset:0;background:rgba(15,27,61,.55);backdrop-filter:blur(3px);animation:fadein .2s ease}
@@ -957,62 +1009,53 @@ body.lock .float{display:none}
 </section>
 </main>
 <main class="page" data-page="case">
-<div class="phead"><div class="wrap"><div class="kicker">CASE STUDY</div><h1>調査実績</h1><p>実際に現場で聞き、仮説をひっくり返した例です。</p></div></div>
+<div class="phead"><div class="wrap"><div class="kicker">CASE STUDY</div><h1>調査実績</h1><p>想いから、聞き取り・結果・分析・結論まで。</p></div></div>
 <!-- CASE -->
-<section id="case">
+<section id="case" class="case3">
   <div class="wrap">
-    <div class="cs-hero rv">
-      <span class="cs-tag">自主調査｜京都駅・三条｜訪日観光客21組</span>
-      <h2>仮説は、外れていた。<br><em>でも、作る前に分かった。</em></h2>
-    </div>
+    <div class="tl">
 
-    <div class="cs-flip">
-      <div class="cs-card before rv">
-        <small>調査前の仮説</small>
-        <b>観光客は「言葉」に困っている<br>→ 翻訳サービスを作ろう</b>
-        <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#e0475b"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      <!-- 01 想い -->
+      <div class="tl-step">
+        <div class="tl-dot">01</div>
+        <div class="tl-body">
+          <div class="tl-label">はじまりの想い</div>
+          <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2 big">訪日観光客は、きっと<b>「言葉」</b>に困っている。<br>だから、<b>翻訳サービス</b>を作りたい。</div></div>
+          <p class="tl-note rv">運営者自身の事業アイデア。作る前に、まず確かめることにしました。</p>
+        </div>
       </div>
-      <div class="cs-card after rv">
-        <small>現場で分かったこと</small>
-        <b>本当の壁は「日本独自のルール」<br>→ 現地の人が教える仕組みへ</b>
-        <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#1a9b5c"/><path d="M18 31l8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <!-- 02 聞き取り -->
+      <div class="tl-step">
+        <div class="tl-dot">02</div>
+        <div class="tl-body">
+          <div class="tl-label">聞き取り調査</div>
+          <h3>京都駅・三条で、観光客に直接聞いた。</h3>
+          <div class="kpis cs-kpis">
+            <div class="kpi"><b><span class="cnt" data-to="21">0</span><small>組</small></b><span>聞き取り</span></div>
+            <div class="kpi"><b><span class="cnt" data-to="7">0</span><small>か国以上</small></b><span>回答者の国籍</span></div>
+            <div class="kpi"><b><span class="cnt" data-to="34">0</span><small>項目</small></b><span>困りごとカード</span></div>
+            <div class="kpi"><b><span class="cnt" data-to="3">0</span><small>言語</small></b><span>英・仏・西</span></div>
+          </div>
+          <div class="chat">
+<div class="msg rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">店の前の名簿、書き方が分からなくて順番を逃した</div></div>
+<div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#f3a65a"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">ゴミ箱がどこにもない。ホテルまで持ち帰ってる</div></div>
+<div class="msg rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#7ccf9e"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">予約が必要なのか、どのアプリを使うのか分からない</div></div>
+<div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#c9a0f0"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">免税の手続き、いつどうやるのか分からなかった</div></div>
+<div class="msg rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9aa3b5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">言葉？ 翻訳アプリがあるから、それで十分</div></div>
+          </div>
+          <p class="tl-note">※回答の一部を要約・匿名化して掲載</p>
+        </div>
       </div>
-    </div>
 
-    <div class="cs-vs">
-      <div class="vs-item">
-        <div class="vs-label">言葉に困っていた</div>
-        <div class="vs-num"><span class="cnt" data-to="5">0</span><small>組</small></div>
-        <div class="vs-track"><div class="vs-fill lang" style="--w:24%"></div></div>
-        <p>しかも多くは、翻訳アプリで解決済み</p>
-      </div>
-      <div class="vs-mid">VS</div>
-      <div class="vs-item hi">
-        <div class="vs-label">日本独自のルールに困っていた</div>
-        <div class="vs-num"><span class="cnt" data-to="9">0</span><small>組</small></div>
-        <div class="vs-track"><div class="vs-fill rule" style="--w:43%"></div></div>
-        <p>並び方・予約・ゴミ・免税など、翻訳では解決できない</p>
-      </div>
-    </div>
-
-    <div class="cs-result">
-      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div><b>開発前に判明</b><span>1行もコードを書く前</span></div>
-      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><b>競合との正面衝突を回避</b><span>翻訳アプリはすでに多数</span></div>
-      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>新しい方向が決まった</b><span>翻訳ではない領域へ</span></div>
-    </div>
-
-    <div class="kpis cs-kpis">
-      <div class="kpi"><b><span class="cnt" data-to="21">0</span><small>組</small></b><span>聞き取り</span></div>
-      <div class="kpi"><b><span class="cnt" data-to="7">0</span><small>か国以上</small></b><span>回答者の国籍</span></div>
-      <div class="kpi"><b><span class="cnt" data-to="34">0</span><small>項目</small></b><span>困りごとカード</span></div>
-      <div class="kpi"><b><span class="cnt" data-to="3">0</span><small>言語</small></b><span>英・仏・西</span></div>
-    </div>
-
-    <details class="cs-more">
-      <summary>くわしいデータを見る</summary>
-      <div class="case-sec" style="padding:18px 4px 4px">
-        <h4><i>DATA</i>困りごとの多い順（複数回答・21組）</h4>
-        <div class="bars">
+      <!-- 03 結果 -->
+      <div class="tl-step">
+        <div class="tl-dot">03</div>
+        <div class="tl-body">
+          <div class="tl-label">結果</div>
+          <h3>困りごとの多い順（複数回答・21組）</h3>
+          <div class="case-bars">
+            <div class="bars">
             <div class="bar"><span>駅・乗り場・道を見つける</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
             <div class="bar"><span>スタッフとの会話・言葉</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
             <div class="bar"><span>飲食店（予約・時間・並び方）</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
@@ -1022,25 +1065,59 @@ body.lock .float{display:none}
             <div class="bar"><span>通信（eSIM・Wi-Fi）</span><div class="track"><div class="fill" style="--w:40%"></div></div><em>2</em></div>
             <div class="bar mute"><span>特に困っていない</span><div class="track"><div class="fill" style="--w:60%"></div></div><em>3</em></div>
           </div>
+          </div>
+        </div>
       </div>
-    </details>
 
-    <p class="note" style="margin-top:14px">※回答者が特定されないよう、要約・匿名化して掲載しています。</p>
-    <p style="text-align:center;margin-top:28px"><a class="btn" href="#/contact">あなたの仮説も、作る前に確かめる</a></p>
+      <!-- 04 分析 -->
+      <div class="tl-step">
+        <div class="tl-dot">04</div>
+        <div class="tl-body">
+          <div class="tl-label">分析</div>
+          <h3>困っていたのは「言葉」より「ルール」だった。</h3>
+          <div class="cs-vs">
+            <div class="vs-item"><div class="vs-label">言葉に困っていた</div><div class="vs-num"><span class="cnt" data-to="5">0</span><small>組</small></div><div class="vs-track"><div class="vs-fill lang" style="--w:24%"></div></div><p>多くは翻訳アプリで解決済み</p></div>
+            <div class="vs-mid">VS</div>
+            <div class="vs-item hi"><div class="vs-label">日本独自のルールに困っていた</div><div class="vs-num"><span class="cnt" data-to="9">0</span><small>組</small></div><div class="vs-track"><div class="vs-fill rule" style="--w:43%"></div></div><p>並び方・予約・ゴミ・免税など</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 結論 -->
+      <div class="tl-step last">
+        <div class="tl-dot ok">05</div>
+        <div class="tl-body">
+          <div class="tl-label">結論</div>
+          <h3>仮説は、外れていた。<em class="hl">でも、作る前に分かった。</em></h3>
+          <div class="cs-flip">
+            <div class="cs-card before rv"><small>調査前</small><b>翻訳サービスを作る</b>
+              <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#e0475b"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <div class="cs-card after rv"><small>調査後</small><b>日本独自のルールを、<br>現地の人が教える仕組みへ</b>
+              <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#1a9b5c"/><path d="M18 31l8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="msg me rv" style="margin-top:18px"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">作ってから気づいていたら、時間もお金もムダになっていた。</div></div>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center;margin-top:36px"><a class="btn" href="#/contact">あなたの仮説も、作る前に確かめる</a></p>
   </div>
 </section>
 
 <div class="nextnav"><div class="wrap"><a href="#/quality"><div><small>NEXT｜どうやって品質を守るのか</small><b>品質保証へ進む</b></div><span class="arr">→</span></a></div></div>
 </main>
 <main class="page" data-page="quality">
-<div class="phead"><div class="wrap"><div class="kicker">QUALITY</div><h1>品質保証</h1><p>アンケートの数字と、選択肢では拾えない生の声。その両方を、ごまかしのないやり方で集めます。</p></div></div>
-<!-- SERVICE -->
-<section id="service">
+<div class="phead"><div class="wrap"><div class="kicker">QUALITY</div><h1>品質保証</h1><p>誰が、どう聞いて、何が届くのか。</p></div></div>
+<section class="case3">
   <div class="wrap">
-    <div class="kicker">SERVICE</div>
-    <h2>運営者が自ら現場に立ち、<br>一人ひとりに直接聞きます。</h2>
-    <p class="lead">本人が現場で聞き、「なぜ？」まで深掘り。<br>録音して、数字と生の声にまとめます。</p>
-    <div class="quality">
+    <div class="tl">
+
+      <div class="tl-step">
+        <div class="tl-dot">01</div>
+        <div class="tl-body">
+          <div class="tl-label">誰が聞くのか</div>
+          <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2 big">外注はしません。<b>運営者の私が</b>、現場で一人ひとりに直接聞きます。</div></div>
+          <div class="quality">
       <div>
         <span class="tag">QUALITY</span>
         <h3>回答者は、同志社大学など<br>京都の大学生に特化。</h3>
@@ -1052,8 +1129,33 @@ body.lock .float{display:none}
         <li><b>✓</b> 若い世代の、買う・買わないの本音が分かる</li>
       </ul>
     </div>
-    <h3 class="sub-h">お渡しするもの</h3>
-    <div class="deliv2">
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-dot">02</div>
+        <div class="tl-body">
+          <div class="tl-label">どう聞くのか</div>
+          <h3>アンケートで終わらせず、「なぜ？」まで聞く。</h3>
+          <div class="chat">
+            <div class="qstep rv"><span>アンケート</span>スマホで3分以内に回答</div>
+            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">このサービス、使いたいと思いますか？</div></div>
+            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">うーん、たぶん使わないかな。</div></div>
+            <div class="qstep rv"><span>深掘り</span>選択肢では拾えない理由を聞く</div>
+            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">なぜですか？ 何があれば使いますか？</div></div>
+            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">友達が使ってたら使うかも。あと学割があれば。</div></div>
+            <div class="qstep rv rec"><span>録音</span>同意を得て録音し、文書にまとめる</div>
+          </div>
+          <p class="tl-note">※会話はイメージです</p>
+        </div>
+      </div>
+
+      <div class="tl-step">
+        <div class="tl-dot">03</div>
+        <div class="tl-body">
+          <div class="tl-label">何が届くのか</div>
+          <h3>数字と、その裏にある「なぜ」。</h3>
+          <div class="deliv2">
       <div class="dv anim">
         <div class="dv-no">納品物 1</div><h4>アンケート回答リスト</h4><p>全回答を集計表で。設問ごとの割合もひと目で。</p>
         <svg class="dv-art" viewBox="0 0 360 170">
@@ -1075,7 +1177,7 @@ body.lock .float{display:none}
         </svg>
       </div>
       <div class="dv anim">
-        <div class="dv-no">納品物 2</div><h4>アンケートでは拾えない「生の声」</h4><p>録音から、理由・本音・意外な意見をまとめて。<b>最低5人分を保証</b>（50人以上は人数÷10人分）。<br><span style="color:var(--ink)">音声データではなく、読みやすい文書（ドキュメント）でお渡しします。</span></p>
+        <div class="dv-no">納品物 2</div><h4>アンケートでは拾えない「生の声」</h4><p>理由・本音を<b>文書で</b>お渡し。<b>最低5人分を保証</b>（50人以上は人数÷10人分）。</p>
         <svg class="dv-art" viewBox="0 0 360 170">
           <g transform="translate(14 46)">
             <circle cx="34" cy="34" r="34" fill="#eef2ff"/>
@@ -1088,15 +1190,15 @@ body.lock .float{display:none}
         </svg>
       </div>
     </div>
-  </div>
-</section>
+        </div>
+      </div>
 
-<!-- PROMISE -->
-<section class="alt">
-  <div class="wrap">
-    <div class="kicker">PROMISE</div>
-    <h2>一件一件、ちゃんとやります。</h2>
-    <div class="promise">
+      <div class="tl-step last">
+        <div class="tl-dot ok">04</div>
+        <div class="tl-body">
+          <div class="tl-label">6つの約束</div>
+          <h3>一件一件、ちゃんとやります。</h3>
+          <div class="promise">
       <div class="pr2"><div class="pr2-art"><svg viewBox="0 0 200 120"><circle cx="62" cy="52" r="16" fill="#ffd9a8"/><rect x="44" y="72" width="36" height="40" rx="14" fill="#2f5bea"/>
 <circle cx="140" cy="56" r="14" fill="#f3c9a0"/><rect x="124" y="74" width="32" height="38" rx="13" fill="#9fb3f5"/>
 <g class="a-pop d1"><rect x="78" y="14" width="44" height="22" rx="11" fill="#eef2ff"/><circle cx="91" cy="25" r="2.5" fill="#2f5bea"/><circle cx="100" cy="25" r="2.5" fill="#2f5bea"/><circle cx="109" cy="25" r="2.5" fill="#2f5bea"/></g>
@@ -1117,6 +1219,10 @@ body.lock .float{display:none}
 <rect x="76" y="34" width="48" height="52" rx="8" fill="#fff" stroke="#d3dbf5" stroke-width="2"/><path d="M84 46h32" stroke="#d3dbf5" stroke-width="3"/><g class="a-pop d2"><circle cx="100" cy="66" r="11" fill="#1a9b5c"/><path d="M95 66l4 4 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
 <g class="a-move d3"><circle cx="45" cy="60" r="9" fill="#ffb020"/></g>
 <rect x="132" y="40" width="50" height="40" rx="8" fill="#fff8e6"/><path d="M146 60h22M162 54l6 6-6 6" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="pr2-no">06</div><h4>納得してから、お支払い</h4><p>仮払いで、確認後に確定</p></div>
+    </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1434,7 +1540,7 @@ const prog=document.getElementById('progress');
 addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';},{passive:true});
 // ===== 詳細を、その場でポップアップ表示 =====
 const MODALS={
-  case:{title:'調査データ（訪日観光客21組）',sel:['#case .cs-kpis','#case .cs-more .case-sec']},
+  case:{title:'調査データ（訪日観光客21組）',sel:['#case .cs-kpis','#case .case-bars']},
   deliv:{title:'納品物の見本',sel:['.deliv2']},
   promise:{title:'6つの約束',sel:['.promise']},
   calc:{title:'お見積り',sel:['#price .formula','#price .calc']}
