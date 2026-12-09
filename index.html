@@ -651,6 +651,16 @@ h1,h2,h3,.bridge p,.lead{text-wrap:balance}
 @media(min-width:860px){.flow{padding-top:30px}.flow::before{top:69px!important}.flow li .ifreq{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap}}
 .tagm,.tagp{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;margin-right:8px;letter-spacing:0}
 .tagm{background:var(--brand);color:#fff}.tagp{background:var(--accent);color:#2b1d00}
+.due{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+@media(max-width:600px){.due{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+.due-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+.due-ico{width:50px;height:50px;border-radius:14px;background:#eef2ff;color:var(--brand);display:grid;place-items:center;margin:0 auto 10px}
+.due-c small{display:block;color:var(--sub);font-size:13px;font-weight:700}
+.due-c b{display:block;font-size:22px;font-weight:800;margin-top:2px}
+.due-c.rush{border:2px solid var(--accent);background:linear-gradient(180deg,#fff8e6,#fff)}
+.due-c.rush .due-ico{background:#fff1cc;color:#c98a00}
+.due-tag{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#2b1d00;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.due-c{padding:16px 8px}.due-c b{font-size:16px}.due-c small{font-size:11px}.due-ico{width:40px;height:40px}}
 /* ===== modal ===== */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
 .modal-bg{position:absolute;inset:0;background:rgba(15,27,61,.55);backdrop-filter:blur(3px);animation:fadein .2s ease}
@@ -741,7 +751,7 @@ body.lock .float{display:none}
     <a href="#/" data-p="home">ホーム</a>
     <a href="#/case" data-p="case">実績</a>
     <a href="#/quality" data-p="quality">品質保証</a>
-    <a href="#/price" data-p="price">料金</a>
+    <a href="#/price" data-p="price">料金・納期</a>
     <a href="#/contact" data-p="contact" class="btn">無料相談</a>
   </div>
 </div></nav>
@@ -987,7 +997,7 @@ body.lock .float{display:none}
       </div>
     </div>
 
-    <p class="more-link"><a href="#/price" data-modal="calc">人数・時間を選んで見積もる →</a></p>
+    <p class="more-link"><a href="#/price" data-modal="calc">金額と納期を見積もる →</a></p>
   </div>
 </section>
 
@@ -1241,10 +1251,10 @@ body.lock .float{display:none}
     </div>
   </div>
 </section>
-<div class="nextnav"><div class="wrap"><a href="#/price"><div><small>NEXT｜いくらで頼めるのか</small><b>料金へ進む</b></div><span class="arr">→</span></a></div></div>
+<div class="nextnav"><div class="wrap"><a href="#/price"><div><small>NEXT｜いくらで、いつ届くのか</small><b>料金・納期へ進む</b></div><span class="arr">→</span></a></div></div>
 </main>
 <main class="page" data-page="price">
-<div class="phead"><div class="wrap"><div class="kicker">PRICE</div><h1>料金・お見積り</h1><p>人数と回答時間を選ぶだけで、目安の金額が分かります。</p></div></div>
+<div class="phead"><div class="wrap"><div class="kicker">PRICE &amp; DELIVERY</div><h1>料金・納期</h1><p>人数と回答時間を選ぶだけで、金額と納期の目安が分かります。</p></div></div>
 <!-- PRICE -->
 <section id="price">
   <div class="wrap">
@@ -1292,9 +1302,22 @@ body.lock .float{display:none}
         <button type="button" data-f="0" class="on">ご自身で用意<small>＋0円</small></button>
         <button type="button" data-f="5000">こちらで作成<small>＋5,000円</small></button>
       </div>
-      <div class="calc-voice">生の声の保証：<b id="voiceN">5人</b><span>（最低5人、50人以上は人数÷10・切り上げ）</span></div>
+      <label style="display:block;margin-top:16px">納期</label>
+      <div class="tsel two" id="rsel">
+        <button type="button" data-r="0" class="on">通常<small>＋0円</small></button>
+        <button type="button" data-r="5000">お急ぎ（3日以内）<small>＋5,000円</small></button>
+      </div>
+      <div class="calc-voice">納期の目安：<b id="dueT">1週間以内</b>　生の声の保証：<b id="voiceN">5人</b><span>（最低5人、50人以上は人数÷10・切り上げ）</span></div>
       <div class="calc-total"><span id="calcExp">50人・回答3分 =</span><b id="calcSum">33,500円</b></div>
     </div>
+
+    <h3 class="custom-h">納期</h3>
+    <div class="due">
+      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><small>〜50人</small><b>1週間以内</b></div>
+      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></div><small>51〜100人</small><b>2週間以内</b></div>
+      <div class="due-c rush rv"><span class="due-tag">＋5,000円</span><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><small>お急ぎプラン</small><b>3日以内</b></div>
+    </div>
+    <p class="note">お急ぎでも、回答者の条件・回答数・生の声の保証は変わりません。品質はそのままに、スピードだけ上げます。101人以上の納期はご相談ください。</p>
 
     <div class="ptables">
       <div class="pt">
@@ -1307,7 +1330,7 @@ body.lock .float{display:none}
         </table>
         <p class="note">生の声は最低5人分を保証。50人以上は「人数÷10（切り上げ）」人分を保証します。</p>
         <h4 style="margin-top:18px">オプション</h4>
-        <table><tr><td>フォームをこちらで作成</td><td>＋5,000円</td></tr></table>
+        <table><tr><td>フォームをこちらで作成</td><td>＋5,000円</td></tr><tr><td>お急ぎ（3日以内に納品）</td><td>＋5,000円</td></tr></table>
       </div>
       <div class="pt">
         <h4>料金に含まれる、運営者の仕事</h4>
@@ -1373,6 +1396,13 @@ body.lock .float{display:none}
           <option>50人くらい（33,500円〜）</option>
           <option>100人くらい（60,000円〜）</option>
           <option>100人より多い</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rush">納期</label>
+        <select id="rush" name="納期">
+          <option>通常（50人以下は1週間・100人以下は2週間以内）</option>
+          <option>お急ぎ（3日以内・＋5,000円）</option>
         </select>
       </div>
       <div class="field">
@@ -1530,10 +1560,11 @@ document.getElementById('cfSend').addEventListener('click', async ()=>{
 });
 // 見積もり計算
 const nIn=document.getElementById('n'),nOut=document.getElementById('nOut'),cs=document.getElementById('calcSum'),ce=document.getElementById('calcExp');
-let tk=530,fee=0;const yen=v=>v.toLocaleString('ja-JP')+'円';const BASE=7000;
-function calc(){const n=+nIn.value;nOut.textContent=n+'人';document.getElementById('voiceN').textContent=(n>=50?Math.ceil(n/10):5)+'人';
+let tk=530,fee=0,rush=0;const yen=v=>v.toLocaleString('ja-JP')+'円';const BASE=7000;
+function calc(){const n=+nIn.value;nOut.textContent=n+'人';document.getElementById('dueT').textContent=n>100?'要相談':(rush?'3日以内':(n<=50?'1週間以内':'2週間以内'));document.getElementById('voiceN').textContent=(n>=50?Math.ceil(n/10):5)+'人';
 if(tk===0){ce.textContent='6分以上の場合は';cs.textContent='要相談';return;}
-const tm=document.querySelector('#tsel button.on').textContent.trim();ce.textContent=n+'人・回答'+tm+(fee?' ＋ フォーム作成':'')+' =';cs.textContent=yen(BASE+tk*n+fee);}
+const tm=document.querySelector('#tsel button.on').textContent.trim();ce.textContent=n+'人・回答'+tm+(fee?' ＋ フォーム作成':'')+(rush?' ＋ お急ぎ':'')+' =';cs.textContent=yen(BASE+tk*n+fee+rush);}
+document.querySelectorAll('#rsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#rsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');rush=+btn.dataset.r;calc();}));
 document.querySelectorAll('#fsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#fsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');fee=+btn.dataset.f;calc();}));
 document.querySelectorAll('#tsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#tsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');tk=+btn.dataset.k;calc();}));
 nIn.addEventListener('input',calc);calc();
@@ -1561,7 +1592,7 @@ const MODALS={
   case:{title:'調査データ（訪日観光客21組）',sel:['#case .cs-kpis','#case .case-bars']},
   deliv:{title:'納品物の見本',sel:['.deliv2']},
   promise:{title:'6つの約束',sel:['.promise']},
-  calc:{title:'お見積り',sel:['#price .formula','#price .calc']}
+  calc:{title:'お見積り・納期',sel:['#price .formula','#price .calc']}
 };
 const modal=document.getElementById('modal'),mBody=document.getElementById('modalBody'),mTitle=document.getElementById('modalTitle');
 let moved=[];
