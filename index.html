@@ -116,7 +116,7 @@ form{margin-top:26px;background:var(--bg);border-radius:16px;padding:26px}
 .field{margin-bottom:18px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
 .field label .req{color:#d23;font-size:12px;margin-left:6px}
-input[type=text],input[type=email],input[type=url],select,textarea{width:100%;border:1px solid #cfd4dd;border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;border:1px solid #cfd4dd;border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:150px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
 .voice-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
@@ -490,6 +490,16 @@ h1,h2,h3,.bridge p,.lead{text-wrap:balance}
   .nextnav a{padding:20px}
   .nextnav b{font-size:17px}
 }
+.confirm{margin-top:16px;background:#fff;border:2px solid var(--brand);border-radius:14px;padding:20px;animation:mup .3s ease}
+.confirm h4{margin:0 0 12px;font-size:16px}
+.confirm dl{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;margin:0 0 10px;font-size:15px}
+.confirm dt{color:var(--sub)}
+.confirm dd{margin:0;font-weight:800;word-break:break-all}
+.confirm p{margin:0 0 14px;font-size:13px;color:var(--sub)}
+.cf-btns{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.cf-btns .btn{justify-content:center;width:100%}
+.btn.ghost2{background:#fff;color:var(--ink);border:1.5px solid #cfd4dd;box-shadow:none}
+@media(max-width:600px){.confirm dl{grid-template-columns:1fr}.cf-btns{grid-template-columns:1fr}}
 /* ===== modal ===== */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
 .modal-bg{position:absolute;inset:0;background:rgba(15,27,61,.55);backdrop-filter:blur(3px);animation:fadein .2s ease}
@@ -1114,6 +1124,10 @@ body.lock .float{display:none}
         <input type="email" id="email" name="email" required autocomplete="email">
       </div>
       <div class="field">
+        <label for="tel">電話番号<span class="req">必須</span></label>
+        <input type="tel" id="tel" name="電話番号" required autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678">
+      </div>
+      <div class="field">
         <label for="biz">事業の内容（ひとことで）</label>
         <input type="text" id="biz" name="事業内容" placeholder="例：大学生向けの食事サブスクを準備中">
       </div>
@@ -1151,7 +1165,13 @@ body.lock .float{display:none}
         </div>
       </div>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <button class="btn" type="submit" id="send" style="width:100%;padding:16px">無料で相談する</button>
+      <button class="btn" type="submit" id="send" style="width:100%;padding:16px">確認する</button>
+      <div class="confirm" id="confirm" hidden>
+        <h4>この連絡先で送信します。お間違いないですか？</h4>
+        <dl><dt>メールアドレス</dt><dd id="cfEmail"></dd><dt>電話番号</dt><dd id="cfTel"></dd></dl>
+        <p>打ち合わせの候補日は、このメールアドレスにお送りします。</p>
+        <div class="cf-btns"><button type="button" class="btn ghost2" id="cfBack">修正する</button><button type="button" class="btn" id="cfSend">この内容で送信する</button></div>
+      </div>
       <div class="done" id="done" hidden>送信しました。ありがとうございます。2営業日以内にご連絡します。</div>
       <div class="err" id="err" hidden></div>
     </form>
@@ -1233,21 +1253,30 @@ function stop(){
 // 送信（FormSubmit 経由でメールに届く）
 const f = document.getElementById('f'), sendBtn = document.getElementById('send'),
       done = document.getElementById('done'), err = document.getElementById('err');
-f.addEventListener('submit', async e => {
+const cf=document.getElementById('confirm');
+function showErr(t){err.textContent=t;err.hidden=false;}
+f.addEventListener('submit', e => {
   e.preventDefault(); err.hidden = true;
   if (listening) stop();
-  const req = ['name','email','msg'].map(id => document.getElementById(id));
+  const req = ['name','email','tel','msg'].map(id => document.getElementById(id));
   const empty = req.find(el => !el.value.trim());
-  if (empty) { err.textContent = '必須の項目を入力してください。'; err.hidden = false; empty.focus(); return; }
-  if (!/^\S+@\S+\.\S+$/.test(req[1].value)) { err.textContent = 'メールアドレスの形を確認してください。'; err.hidden = false; return; }
-  if (RECEIVE_EMAIL.includes('example.com')) {
-    err.textContent = '（運営者へ）まだ受け取り先メールが設定されていません。ページ内の RECEIVE_EMAIL を書き換えてください。';
-    err.hidden = false; return;
-  }
+  if (empty) { showErr('必須の項目を入力してください。'); empty.focus(); return; }
+  const em=document.getElementById('email').value.trim(), tel=document.getElementById('tel').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(em)) { showErr('メールアドレスの形を確認してください。'); document.getElementById('email').focus(); return; }
+  const digits=tel.replace(/[^0-9]/g,'');
+  if (!/^[0-9０-９+\-\s()]+$/.test(tel) || digits.length<10 || digits.length>11) { showErr('電話番号は10〜11桁の数字で入力してください。'); document.getElementById('tel').focus(); return; }
+  document.getElementById('cfEmail').textContent=em;
+  document.getElementById('cfTel').textContent=tel;
+  sendBtn.hidden=true; cf.hidden=false; cf.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('cfBack').addEventListener('click',()=>{cf.hidden=true;sendBtn.hidden=false;document.getElementById('email').focus();});
+document.getElementById('cfSend').addEventListener('click', async ()=>{
+  err.hidden=true;
+  if (RECEIVE_EMAIL.includes('example.com')) { showErr('（運営者へ）まだ受け取り先メールが設定されていません。ページ内の RECEIVE_EMAIL を書き換えてください。'); return; }
   const data = Object.fromEntries(new FormData(f));
   data._subject = '【学生の声リサーチ】新しい相談：' + data['お名前'];
   data._template = 'table';
-  sendBtn.disabled = true; sendBtn.textContent = '送信中…';
+  const b=document.getElementById('cfSend'); b.disabled=true; b.textContent='送信中…';
   try {
     const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(RECEIVE_EMAIL), {
       method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -1255,10 +1284,10 @@ f.addEventListener('submit', async e => {
     });
     if (!r.ok) throw new Error(r.status);
     f.querySelectorAll('.field').forEach(x => x.hidden = true);
-    sendBtn.hidden = true; done.hidden = false;
+    cf.hidden = true; done.hidden = false;
   } catch (_) {
     err.innerHTML = '送信できませんでした。お手数ですが <a href="mailto:' + RECEIVE_EMAIL + '">' + RECEIVE_EMAIL + '</a> まで直接ご連絡ください。';
-    err.hidden = false; sendBtn.disabled = false; sendBtn.textContent = '無料で相談する';
+    err.hidden = false; b.disabled=false; b.textContent='この内容で送信する';
   }
 });
 // 見積もり計算
