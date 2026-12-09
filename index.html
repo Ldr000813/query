@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生の声リサーチ｜作る前に、大学生の本音で確かめる需要調査</title>
+<style>
+:root{
+  --ink:#141a26; --sub:#596275; --line:#e3e6ec; --bg:#f6f7fa;
+  --brand:#2f5bea; --brand-d:#2346bf; --navy:#0f1b3d; --accent:#ffb020; --red:#e0475b; --ok:#1a9b5c;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#2b1d00;text-decoration:none;font-weight:800;border:none;border-radius:12px;padding:15px 26px;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 6px 18px rgba(255,176,32,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.blue{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,91,234,.3)}
+.btn small{font-weight:600;font-size:12px;opacity:.8}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{font-weight:800;font-size:18px}
+.logo span{color:var(--brand)}
+.nl{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+@media(max-width:600px){.nl{display:none}}
+.nav .btn{padding:9px 16px;font-size:14px;box-shadow:none}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:64px;padding-bottom:72px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+.hero .pre{display:inline-block;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 14px;font-size:13px;margin-bottom:18px}
+.hero h1 .nw{white-space:nowrap}
+.hero h1{font-size:clamp(22px,3.4vw,38px);line-height:1.38;margin:0 0 20px}
+.hero h1 .strike{color:#9fb0d8;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:#c9d3ec;font-size:16.5px;margin:0 0 28px;max-width:560px}
+.hero .sub{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:#c9d3ec}
+.hero .sub b{color:#fff}
+.hero svg{width:100%;height:auto}
+/* sections */
+section{padding:76px 0}
+section.alt{background:var(--bg)}
+.kicker{color:var(--brand);font-weight:800;font-size:13px;letter-spacing:.14em}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.45;margin:6px 0 14px}
+.lead{color:var(--sub);font-size:16px;max-width:720px;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.split svg{width:100%;height:auto}
+/* problem */
+.quotes{display:grid;gap:12px;margin-top:22px}
+.quote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:10px;padding:14px 16px;font-size:15px}
+.quote b{color:var(--red)}
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+@media(max-width:720px){.compare{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:26px;border:1.5px solid var(--line);background:#fff}
+.col.bad{border-color:#f2c3ca;background:#fff7f8}
+.col.good{border-color:#b9cbff;background:#f4f7ff}
+.col h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:10px}
+.col h3 i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:16px}
+.col.bad h3 i{background:var(--red)} .col.good h3 i{background:var(--brand)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:11px 0;border-top:1px dashed #d8dce5;font-size:15px}
+.row:first-of-type{border-top:none}
+.row span{color:var(--sub);font-size:13px;padding-top:2px}
+.col.bad .row b{color:#b3263a} .col.good .row b{color:var(--brand-d)}
+/* lean */
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+@media(max-width:720px){.loop{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative}
+.step .n{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.1em}
+.step h3{margin:4px 0 6px;font-size:18px}
+.step p{margin:0;color:var(--sub);font-size:14.5px}
+.step.us{border:2px solid var(--brand);box-shadow:0 10px 28px rgba(47,91,234,.13)}
+.step.us .badge{position:absolute;top:-12px;right:16px;background:var(--brand);color:#fff;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+/* cta band */
+.band{background:linear-gradient(120deg,var(--brand),#5b3fe0);color:#fff;text-align:center;padding:52px 20px}
+.band h2{color:#fff;margin:0 0 8px}
+.band p{color:#dfe6ff;margin:0 0 24px}
+/* who */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.card svg{display:block;width:100%;height:auto;background:#eef2ff}
+.card .body{padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--sub);font-size:14.5px}
+/* flow */
+.flow{counter-reset:s;list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.flow li{counter-increment:s;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.flow li::before{content:counter(s);width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.flow b{display:block;font-size:16px}
+.flow span{color:var(--sub);font-size:14px}
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.plan{border:1.5px solid var(--line);border-radius:16px;padding:26px 22px;position:relative;background:#fff;display:flex;flex-direction:column}
+.plan.main{border-color:var(--brand);box-shadow:0 10px 30px rgba(47,91,234,.14)}
+.plan .tag{position:absolute;top:-12px;left:20px;background:var(--accent);color:#3a2a00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.plan h3{margin:0;font-size:18px}
+.plan .price{font-size:32px;font-weight:800;margin:8px 0 2px}
+.plan .price small{font-size:14px;font-weight:600;color:var(--sub)}
+.plan ul{padding-left:18px;margin:10px 0 18px;color:var(--sub);font-size:14px;flex:1}
+.plan a{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:10px;padding:11px;border:1.5px solid var(--brand);color:var(--brand)}
+.plan.main a{background:var(--brand);color:#fff}
+.offer{margin-top:20px;background:#fff8e6;border:1.5px dashed var(--accent);border-radius:12px;padding:14px 18px;font-size:15px}
+.offer b{color:#9a5b00}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.safe .item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.safe .ico{width:40px;height:40px;border-radius:10px;background:#eef2ff;display:grid;place-items:center;margin-bottom:10px}
+.safe h3{margin:0 0 4px;font-size:16px}
+.safe p{margin:0;color:var(--sub);font-size:14px}
+/* form */
+form{margin-top:26px;background:var(--bg);border-radius:16px;padding:26px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field label .req{color:#d23;font-size:12px;margin-left:6px}
+input[type=text],input[type=email],input[type=url],select,textarea{width:100%;border:1px solid #cfd4dd;border-radius:10px;padding:12px 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:150px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.voice-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.mic{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.mic.on{background:#d9364a;border-color:#d9364a;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(217,54,74,.45)}50%{box-shadow:0 0 0 8px rgba(217,54,74,0)}}
+.mic svg{width:16px;height:16px}
+.vstat{font-size:13px;color:var(--sub)}
+.radios{display:grid;gap:8px}
+.radios label{font-weight:500;display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #cfd4dd;border-radius:10px;padding:10px 14px;cursor:pointer}
+.sharebox{margin-top:10px;background:#fff;border:1px dashed #b9c2d3;border-radius:10px;padding:14px;font-size:14px}
+.sharebox code{background:#eef2ff;padding:2px 6px;border-radius:6px}
+.done{background:#e9f8f0;border:1px solid #b8e6cd;color:#14603b;border-radius:12px;padding:18px;margin-top:16px}
+.err{background:#fdecee;border:1px solid #f3c1c8;color:#8a1c2b;border-radius:12px;padding:14px;margin-top:16px}
+#contact .btn{justify-content:center}
+footer{padding:36px 0 90px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+/* case study */
+.case{margin-top:30px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 36px rgba(15,27,61,.08)}
+.case-head{background:var(--navy);color:#fff;padding:26px 30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.case-head .tag{display:inline-block;background:var(--accent);color:#2b1d00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.case-head h3{margin:0;font-size:22px;line-height:1.45}
+.case-head p{margin:6px 0 0;color:#c9d3ec;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{padding:20px 22px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:none}
+.kpi b{display:block;font-size:30px;font-weight:800;color:var(--brand);line-height:1.2}
+.kpi b small{font-size:15px}
+.kpi span{font-size:13px;color:var(--sub)}
+.case-body{padding:30px;display:grid;gap:34px}
+.case-sec h4{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:10px}
+.case-sec h4 i{font-style:normal;background:#eef2ff;color:var(--brand);font-size:12px;font-weight:800;padding:2px 9px;border-radius:6px}
+.case-sec p{margin:0;color:var(--sub);font-size:15px}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:190px 1fr 42px;gap:12px;align-items:center;font-size:14px}
+@media(max-width:600px){.bar{grid-template-columns:120px 1fr 36px;font-size:12.5px}}
+.bar .track{background:#eef2ff;border-radius:6px;height:20px;overflow:hidden}
+.bar .fill{height:100%;background:linear-gradient(90deg,#2f5bea,#6b4ff0);border-radius:6px}
+.bar.mute .fill{background:#c4cde6}
+.bar em{font-style:normal;font-weight:800;text-align:right}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.insights{grid-template-columns:1fr}}
+.ins{background:var(--bg);border-radius:14px;padding:18px 18px 20px}
+.ins .no{font-size:12px;font-weight:800;color:var(--brand)}
+.ins h5{margin:4px 0 6px;font-size:16px;line-height:1.5}
+.ins p{font-size:14px;margin:0;color:var(--sub)}
+.pivot{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+@media(max-width:720px){.pivot{grid-template-columns:1fr}.pivot .arrow{transform:rotate(90deg);justify-self:center}}
+.pv{border-radius:14px;padding:18px 20px}
+.pv.before{background:#fff7f8;border:1.5px solid #f2c3ca}
+.pv.after{background:#f4f7ff;border:1.5px solid #b9cbff}
+.pv small{font-size:12px;font-weight:800;letter-spacing:.08em}
+.pv.before small{color:#b3263a}.pv.after small{color:var(--brand-d)}
+.pv b{display:block;font-size:16px;margin-top:4px}
+.arrow{font-size:26px;color:var(--brand);font-weight:800}
+.deliver{display:flex;flex-wrap:wrap;gap:8px}
+.deliver span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;background:#fff}
+.case-foot{background:#fff8e6;padding:16px 30px;font-size:13px;color:#6b5320}
+/* service */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+@media(max-width:820px){.svc{grid-template-columns:repeat(2,1fr)}}
+.svc-step{background:var(--bg);border-radius:14px;padding:18px}
+
+.svc-step b{display:block;font-size:15.5px}
+.svc-step span{font-size:13.5px;color:var(--sub)}
+.sub-h{margin:38px 0 0;font-size:19px}
+.deliv2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:760px){.deliv2{grid-template-columns:1fr}}
+.dv{border:1.5px solid #b9cbff;border-radius:16px;padding:22px;background:#f4f7ff}
+.dv-no{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.08em}
+.dv h4{margin:4px 0 6px;font-size:18px}
+.dv p{margin:0 0 14px;color:var(--sub);font-size:14.5px}
+.mock{background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden;font-size:13px}
+.mrow{display:grid;grid-template-columns:40px 1fr 1fr;padding:7px 12px;border-top:1px solid var(--line)}
+.mrow.h{background:#eef2ff;font-weight:700;border-top:none}
+.mock.voice{padding:12px;display:grid;gap:8px;background:#fff}
+.bub{background:#eef2ff;border-radius:12px 12px 12px 2px;padding:8px 12px;max-width:88%}
+.bub.r{justify-self:end;background:#fff8e6;border-radius:12px 12px 2px 12px}
+/* price */
+.formula{margin-top:14px;background:#fff;border:2px solid var(--brand);border-radius:18px;padding:26px;text-align:center}
+.fx{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:clamp(26px,4vw,40px);font-weight:800}
+.fx-l{font-size:14px;background:var(--brand);color:#fff;padding:4px 12px;border-radius:999px;font-weight:800}
+.fx i{font-style:normal;color:var(--sub)}
+.fx b:last-child{color:var(--brand)}
+.formula p{margin:12px auto 0;color:var(--sub);font-size:14.5px;max-width:620px}
+.calc{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px}
+.calc label{font-weight:700;font-size:15px}
+.calc-row{display:flex;align-items:center;gap:16px;margin-top:8px}
+.calc input[type=range]{flex:1;accent-color:var(--brand);height:28px}
+.calc output{font-weight:800;font-size:20px;min-width:70px;text-align:right}
+.calc-total{display:flex;justify-content:flex-end;align-items:baseline;gap:12px;margin-top:10px;border-top:1px dashed var(--line);padding-top:12px}
+.calc-total span{color:var(--sub)}
+.calc-total b{font-size:32px;color:var(--brand)}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.ex span{display:block;color:var(--sub);font-size:13px}
+.ex b{font-size:20px}
+.tsel{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+.tsel button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 4px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.tsel.two{grid-template-columns:repeat(2,1fr);max-width:420px}
+@media(max-width:600px){.tsel{grid-template-columns:repeat(3,1fr)}.tsel.two{grid-template-columns:repeat(2,1fr)}}
+.tsel button small{display:block;font-size:12px;color:var(--sub);font-weight:600}
+.tsel button.on{border-color:var(--brand);background:#eef2ff;color:var(--brand-d)}
+.ptables{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:760px){.ptables{grid-template-columns:1fr}}
+.pt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.pt h4{margin:0 0 10px;font-size:15px}
+.pt table{width:100%;border-collapse:collapse;font-size:14.5px}
+.pt td{padding:7px 4px;border-top:1px solid var(--line)}
+.pt tr:first-child td{border-top:none}
+.pt .off{font-weight:600;color:var(--sub);font-size:12px;margin-left:4px}
+.work{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.work li{padding-left:22px;position:relative;font-size:14.5px}
+.work li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:6px;border-left:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(-45deg)}
+.pt td.desc{font-weight:400!important;text-align:left!important;color:var(--sub);font-size:13px;border-top:none;padding-top:0}
+.pt td:last-child{text-align:right;font-weight:800}
+/* quality */
+.quality{margin-top:34px;background:var(--navy);color:#fff;border-radius:18px;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+@media(max-width:760px){.quality{grid-template-columns:1fr}}
+.quality .tag{display:inline-block;background:var(--accent);color:#2b1d00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.quality h3{margin:10px 0 8px;font-size:22px;line-height:1.45}
+.quality p{margin:0;color:#c9d3ec;font-size:14.5px}
+.quality ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.quality li{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:14px}
+.quality li b{color:var(--accent)}
+/* promise */
+/* tabs & pages */
+.tabs{display:flex;gap:4px;align-items:center}
+.tabs a{text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px}
+.tabs a:not(.btn):hover{background:var(--bg)}
+.tabs a.on:not(.btn){color:var(--brand);background:#eef2ff}
+.tabs a.btn{padding:9px 16px;margin-left:6px}
+.tabs a.btn.on{outline:3px solid rgba(255,176,32,.35)}
+@media(max-width:640px){.nav .wrap{flex-direction:column;height:auto;padding-top:8px;padding-bottom:8px;gap:4px}.tabs{width:100%;justify-content:space-between}.tabs a{padding:6px 8px;font-size:13px}.tabs a.btn{padding:7px 10px;font-size:13px;margin-left:0}}
+.page{display:none}
+.page.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.phead{background:var(--navy);color:#fff;padding:48px 0 44px}
+.phead .kicker{color:var(--accent)}
+.phead h1{margin:6px 0 8px;font-size:clamp(26px,3.6vw,36px)}
+.phead p{margin:0;color:#c9d3ec;max-width:640px}
+.phead + section{padding-top:44px}
+.explore{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:760px){.explore{grid-template-columns:1fr}}
+.exp{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .15s,box-shadow .15s}
+.exp:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,27,61,.1)}
+
+.exp h3{margin:6px 0 4px;font-size:18px}
+.exp p{margin:0;color:var(--sub);font-size:14px}
+.exp span{display:inline-block;margin-top:10px;color:var(--brand);font-weight:800;font-size:14px}
+.i{display:block}
+.exp .ico{width:46px;height:46px;border-radius:12px;background:#eef2ff;color:var(--brand);display:grid;place-items:center;font-size:0}
+.svc-ico{width:44px;height:44px;border-radius:11px;background:#fff;color:var(--brand);display:grid;place-items:center;margin-bottom:10px;font-size:0;border:1px solid var(--line)}
+.deliver span{display:inline-flex;align-items:center;gap:8px}
+.deliver span .i{color:var(--brand)}
+.trial{margin-top:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;background:linear-gradient(120deg,#fff8e6,#fff);border:2px solid var(--accent);border-radius:18px;padding:26px 28px}
+@media(max-width:760px){.trial{grid-template-columns:1fr}}
+.trial-tag{display:inline-block;background:var(--accent);color:#2b1d00;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px}
+.trial h3{margin:8px 0 10px;font-size:22px}
+.trial ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.trial li{padding-left:22px;position:relative;font-size:15px}
+.trial li::before{content:"";position:absolute;left:2px;top:8px;width:10px;height:6px;border-left:2px solid #c98a00;border-bottom:2px solid #c98a00;transform:rotate(-45deg)}
+.trial-r{text-align:center}
+.trial-was{color:var(--sub);font-size:13px;text-decoration:line-through}
+.trial-price{font-size:44px;font-weight:800;line-height:1.2;margin-bottom:12px}
+.trial-price small{font-size:18px}
+.custom-h{margin:34px 0 0;font-size:18px}
+.calc-voice{margin-top:14px;font-size:14.5px;background:#f4f7ff;border-radius:10px;padding:10px 14px}
+.calc-voice b{color:var(--brand)}
+.calc-voice span{color:var(--sub);font-size:12.5px;margin-left:6px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:860px){.promise{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.promise{grid-template-columns:1fr}}
+.pr2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 22px;transition:transform .2s,box-shadow .2s}
+.pr2:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,27,61,.1)}
+.pr2-art{background:linear-gradient(180deg,#f4f7ff,#fff);border-radius:12px;margin-bottom:12px}
+.pr2-art svg{display:block;width:100%;height:auto}
+.pr2-no{font-size:12px;font-weight:800;color:var(--brand);letter-spacing:.1em}
+.pr2 h4{margin:2px 0 4px;font-size:17px}
+.pr2 p{margin:0;color:var(--sub);font-size:13.5px}
+/* animations (start when visible) */
+.pr2 [class*="a-"]{transform-box:fill-box;transform-origin:center}
+.pr2 .a-pop,.pr2 .a-spark{opacity:0;transform:scale(.4)}
+.pr2 .a-slide{opacity:0;transform:translateX(16px)}
+.pr2 .a-slide2{opacity:0;transform:translateX(-16px)}
+.pr2 .a-draw{stroke-dasharray:60;stroke-dashoffset:60}
+.pr2 .a-drop{opacity:0;transform:translateY(-34px)}
+.pr2 .a-bar{transform-origin:bottom;transform:scaleY(0)}
+.pr2 .a-blur{opacity:0}
+.pr2 .a-lock{opacity:0;transform:translateY(-14px)}
+.pr2 .a-move{transform:translateX(0)}
+.pr2.in .a-pop,.pr2.in .a-spark{animation:pop .45s cubic-bezier(.3,1.6,.6,1) forwards}
+.pr2.in .a-slide,.pr2.in .a-slide2{animation:slide .5s ease forwards}
+.pr2.in .a-draw{animation:draw .45s ease forwards}
+.pr2.in .a-drop{animation:drop .7s cubic-bezier(.3,1.4,.6,1) forwards}
+.pr2.in .a-bar{animation:bar .7s ease forwards}
+.pr2.in .a-blur{animation:fadein .5s ease forwards}
+.pr2.in .a-lock{animation:lock .5s cubic-bezier(.3,1.5,.6,1) forwards}
+.pr2.in .a-move{animation:move 2.4s ease-in-out infinite}
+.pr2.in .a-spark{animation:pop .45s cubic-bezier(.3,1.6,.6,1) forwards,twinkle 1.8s ease-in-out .6s infinite}
+.d1{animation-delay:.15s!important}.d2{animation-delay:.5s!important}.d3{animation-delay:.85s!important}.d4{animation-delay:1.1s!important}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes slide{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes bar{to{transform:scaleY(1)}}
+@keyframes fadein{to{opacity:1}}
+@keyframes lock{to{opacity:1;transform:none}}
+@keyframes move{0%,15%{transform:translateX(0)}45%,60%{transform:translateX(55px)}90%,100%{transform:translateX(110px);opacity:0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.pr2 [class*="a-"]{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+.dv-art{display:block;width:100%;height:auto;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.dv .row,.dv .bub,.dv .lbl{opacity:0}
+.dv .row{transform:translateX(-10px)}
+.dv .bub{transform:translateY(10px) scale(.96)}
+.dv .hb,.dv .row,.dv .bub{transform-box:fill-box}
+.dv .hb{transform-origin:left;transform:scaleX(0)}
+.dv .wave rect{transform-box:fill-box;transform-origin:center}
+.dv.in .row{animation:slide .45s ease forwards}
+.dv.in .r1{animation-delay:.1s}.dv.in .r2{animation-delay:.35s}.dv.in .r3{animation-delay:.6s}.dv.in .r4{animation-delay:.85s}
+.dv.in .hb{animation:hbar .7s ease forwards}
+.dv.in .h1{animation-delay:1.1s}.dv.in .h2{animation-delay:1.3s}.dv.in .h3{animation-delay:1.5s}
+.dv.in .lbl{animation:fadein .4s ease forwards}
+.dv.in .l1{animation-delay:1.6s}.dv.in .l2{animation-delay:1.8s}.dv.in .l3{animation-delay:2s}
+.dv.in .wave rect{animation:wave 1s ease-in-out infinite}
+.dv.in .wave rect:nth-child(2){animation-delay:.15s}.dv.in .wave rect:nth-child(3){animation-delay:.3s}.dv.in .wave rect:nth-child(4){animation-delay:.45s}.dv.in .wave rect:nth-child(5){animation-delay:.6s}
+.dv.in .bub{animation:bubin .5s cubic-bezier(.3,1.4,.6,1) forwards}
+.dv.in .b1{animation-delay:.4s}.dv.in .b2{animation-delay:1.1s}.dv.in .b3{animation-delay:1.8s}
+@keyframes hbar{to{transform:scaleX(1)}}
+@keyframes wave{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.15)}}
+@keyframes bubin{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dv *{animation:none!important;opacity:1!important;transform:none!important}}
+/* reveal & motion */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hb0{transform-box:fill-box;transform-origin:left;animation:hbar .9s ease forwards;transform:scaleX(0)}
+.hb0:nth-of-type(1){animation-delay:.3s}
+.pd{stroke-dasharray:420;stroke-dashoffset:420}
+.probsvg.in .pd1{animation:draw2 1.1s ease forwards .2s}
+.probsvg.in .pd2{animation:draw2 1.1s ease forwards 1.1s}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.cycle{width:100%;height:auto}
+.cyc-ring{animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+.cyc-arrows{transform-origin:180px 165px}
+.cyc-pulse{transform-box:fill-box;transform-origin:center;opacity:0;animation:pulse2 3s ease-out infinite}
+.cyc-pulse.p1{animation-delay:1s}.cyc-pulse.p2{animation-delay:2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse2{0%{opacity:.8;transform:scale(1)}40%,100%{opacity:0;transform:scale(1.35)}}
+.bar .fill{width:0;transition:width 1s ease;transition-delay:var(--d,0s)}
+.bars.in .fill{width:var(--w)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pd{stroke-dashoffset:0}.cyc-ring,.cyc-pulse,.hb0{animation:none;transform:none}.bar .fill{width:var(--w);transition:none}}
+/* horizontal flow */
+@media(min-width:860px){
+.flow{grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.flow::before{content:"";position:absolute;left:10%;right:10%;top:39px;height:3px;background:linear-gradient(90deg,var(--brand),#6b4ff0);transform-origin:left;transform:scaleX(0);transition:transform 1.4s ease .2s}
+.flow.in::before{transform:scaleX(1)}
+.flow li{grid-template-columns:1fr;justify-items:center;align-content:start;text-align:center;background:none;border:none;padding:16px 8px;position:relative}
+.flow li::before{position:relative;z-index:1;box-shadow:0 0 0 6px #fff}
+.flow b{font-size:15px;margin-top:6px}
+.flow span{font-size:13px}
+}
+/* case v2 */
+.cs-hero{text-align:center;margin-bottom:28px}
+.cs-tag{display:inline-block;background:#eef2ff;color:var(--brand-d);font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px}
+.cs-hero h2{font-size:clamp(26px,4vw,40px);margin:14px 0 0;line-height:1.4}
+.cs-hero em{font-style:normal;color:var(--brand)}
+.cs-flip{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.cs-flip{grid-template-columns:1fr}}
+.cs-card{position:relative;border-radius:18px;padding:24px 26px 24px;min-height:130px}
+.cs-card small{font-size:12px;font-weight:800;letter-spacing:.1em}
+.cs-card b{display:block;font-size:19px;line-height:1.6;margin-top:6px}
+.cs-card.before{background:#fff7f8;border:1.5px solid #f2c3ca}
+.cs-card.before small{color:#b3263a}
+.cs-card.before b{color:#8a5560;text-decoration:line-through;text-decoration-color:rgba(224,71,91,.6);text-decoration-thickness:2px}
+.cs-card.after{background:#f4f7ff;border:2px solid var(--brand);box-shadow:0 12px 30px rgba(47,91,234,.14)}
+.cs-card.after small{color:var(--brand-d)}
+.cs-x{position:absolute;right:18px;top:18px;width:40px;height:40px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.6,1) .5s}
+.cs-card.in .cs-x{transform:scale(1)}
+.cs-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+@media(max-width:720px){.cs-vs{grid-template-columns:1fr}.vs-mid{justify-self:center}}
+.vs-label{font-weight:700;font-size:15px}
+.vs-num{font-size:48px;font-weight:800;line-height:1.1;color:#9aa3b5}
+.vs-num small{font-size:18px}
+.vs-item.hi .vs-num{color:var(--brand)}
+.vs-track{height:12px;background:#eef2ff;border-radius:6px;overflow:hidden;margin:8px 0 8px}
+.vs-fill{height:100%;width:0;border-radius:6px;transition:width 1.2s ease .3s}
+.vs-fill.lang{background:#c4cde6}.vs-fill.rule{background:linear-gradient(90deg,#2f5bea,#6b4ff0)}
+.cs-vs.in .vs-fill{width:calc(var(--w)*2)}
+.vs-item p{margin:0;color:var(--sub);font-size:13.5px}
+.vs-mid{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+.cs-result{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media(max-width:720px){.cs-result{grid-template-columns:1fr}}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:20px;text-align:center}
+.res-ico{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--accent);display:grid;place-items:center;margin:0 auto 10px}
+.res b{display:block;font-size:16px}
+.res span{color:#c9d3ec;font-size:13px}
+.cs-kpis{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.cs-more{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:#fff}
+.cs-more summary{cursor:pointer;font-weight:700;color:var(--brand)}
+/* floating CTA */
+.float{position:fixed;right:18px;bottom:18px;z-index:30;transition:opacity .2s,transform .2s}
+.float.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+@media(max-width:600px){.float{left:12px;right:12px}.float .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#/" style="text-decoration:none;color:inherit">学生の声<span>リサーチ</span></a>
+  <div class="tabs">
+    <a href="#/" data-p="home">ホーム</a>
+    <a href="#/case" data-p="case">実績</a>
+    <a href="#/quality" data-p="quality">品質保証</a>
+    <a href="#/price" data-p="price">料金</a>
+    <a href="#/contact" data-p="contact" class="btn">無料相談</a>
+  </div>
+</div></nav>
+<main class="page" data-page="home">
+<!-- HERO -->
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="pre">同志社大学など京都の大学生に直接聞く、起業前後の需要調査</span>
+    <h1><span class="nw">作ってから</span><br><span class="nw"><span class="strike">「誰も欲しくなかった」</span>と知るか。</span><br><span class="nw">作る前に、<em>12,000円〜で知るか。</em></span></h1>
+    <p>運営者が現場で大学生に直接聞き、<br>数字と生の声で、需要を確かめます。</p>
+    <a class="btn" href="#/contact">無料で相談する <small>（30分Zoom・音声入力OK）</small></a>
+    <div class="sub"><span><b>✓</b> 相談無料</span><span><b>✓</b> 現場で直接聞く</span><span><b>✓</b> 仮払いで安心</span></div>
+  </div>
+  <!-- hero illustration: dashboard + phones -->
+  <svg viewBox="0 0 440 360" role="img" aria-label="アンケート結果のダッシュボードとスマホの回答画面">
+    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#6b4ff0"/></linearGradient></defs>
+    <circle cx="330" cy="150" r="105" fill="#1d2c5e" opacity=".6"/>
+    <rect x="30" y="40" width="330" height="230" rx="16" fill="#fff"/>
+    <rect x="30" y="40" width="330" height="36" rx="16" fill="#eef2ff"/><rect x="30" y="60" width="330" height="16" fill="#eef2ff"/>
+    <circle cx="52" cy="58" r="5" fill="#e0475b"/><circle cx="68" cy="58" r="5" fill="#ffb020"/><circle cx="84" cy="58" r="5" fill="#1a9b5c"/>
+    <text x="54" y="104" font-size="13" font-weight="700" fill="#141a26">「このサービスを使いたい？」n=100</text>
+    <rect class="hb0" x="54" y="120" width="210" height="18" rx="5" fill="url(#g1)"/><text x="272" y="134" font-size="12" fill="#596275">使いたい 62%</text>
+    <rect class="hb0" x="54" y="146" width="88" height="18" rx="5" fill="#9fb3f5"/><text x="150" y="160" font-size="12" fill="#596275">どちらでも 26%</text>
+    <rect class="hb0" x="54" y="172" width="40" height="18" rx="5" fill="#d3dbf5"/><text x="102" y="186" font-size="12" fill="#596275">いらない 12%</text>
+    <rect x="54" y="206" width="282" height="46" rx="10" fill="#fff8e6"/>
+    <text x="68" y="226" font-size="12" font-weight="700" fill="#9a5b00">次の一手</text>
+    <text x="68" y="243" font-size="11.5" fill="#5b4a20">月500円以下が多数 → 低価格で試作</text>
+    <g transform="translate(300 150)">
+      <rect width="110" height="200" rx="18" fill="#141a26"/><rect x="7" y="12" width="96" height="176" rx="12" fill="#fff"/>
+      <rect x="18" y="28" width="74" height="8" rx="4" fill="#d3dbf5"/>
+      <text x="18" y="56" font-size="10" font-weight="700" fill="#141a26">Q3. いくらなら</text><text x="18" y="70" font-size="10" font-weight="700" fill="#141a26">払いますか？</text>
+      <rect x="18" y="82" width="74" height="18" rx="6" fill="#eef2ff"/><rect x="18" y="106" width="74" height="18" rx="6" fill="url(#g1)"/>
+      <rect x="18" y="130" width="74" height="18" rx="6" fill="#eef2ff"/>
+      <text x="26" y="119" font-size="9" fill="#fff">500円まで</text>
+      <rect x="18" y="160" width="74" height="16" rx="8" fill="#ffb020"/>
+    </g>
+    <text x="300" y="368" font-size="0">.</text>
+  </svg>
+</div></header>
+<!-- PROBLEM -->
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">PROBLEM</div>
+      <h2>その「いいね」、<br>本当にお金を払う人の声ですか？</h2>
+      <p class="lead">失敗の多くは、努力不足ではなく<br>「ニーズを確かめずに作り始めること」。</p>
+      <div class="quotes">
+        <div class="quote rv">家族や友達は、<b>本音を言わない</b></div>
+        <div class="quote rv">「いいね」は、<b>買う約束じゃない</b></div>
+        <div class="quote rv">外れたら、<b>時間もお金も戻らない</b></div>
+      </div>
+    </div>
+    <svg class="probsvg" viewBox="0 0 420 330" role="img" aria-label="思い込みで進む道と、検証してから進む道">
+      <rect width="420" height="330" rx="18" fill="#f6f7fa"/>
+      <g transform="translate(40 50)">
+        <circle cx="40" cy="40" r="30" fill="#ffd9a8"/><rect x="12" y="74" width="56" height="70" rx="20" fill="#2f5bea"/>
+        <path d="M60 18c18-12 46-10 60 6" stroke="#596275" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+        <rect x="112" y="-14" width="176" height="52" rx="14" fill="#fff" stroke="#e3e6ec"/>
+        <text x="128" y="10" font-size="13" font-weight="700" fill="#141a26">「絶対売れるはず！」</text>
+        <text x="128" y="28" font-size="11" fill="#596275">← まだ誰にも聞いていない</text>
+      </g>
+      <path class="pd pd1" d="M90 210 C170 210 180 150 250 150 L370 150" stroke="#e0475b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <text x="262" y="138" font-size="12" font-weight="700" fill="#e0475b">半年後：誰も買わない</text>
+      <path class="pd pd2" d="M90 210 C170 210 180 270 250 270 L370 270" stroke="#2f5bea" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <text x="262" y="296" font-size="12" font-weight="700" fill="#2f5bea">2週間後：方向を修正</text>
+      <circle cx="210" cy="250" r="16" fill="#2f5bea"/><text x="203" y="255" font-size="13" fill="#fff" font-weight="800">?</text>
+      <text x="170" y="236" font-size="10.5" fill="#2f5bea">学生100人に確認</text>
+      <circle cx="90" cy="210" r="8" fill="#141a26"/>
+    </svg>
+  </div>
+</section>
+<!-- COMPARE -->
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">COMPARE</div>
+    <h2>いちばん高くつくのは、<br>誰も欲しがらないものを作ることです。</h2>
+    <div class="compare">
+      <div class="col bad">
+        <h3><i>✕</i>確かめずに作った場合</h3>
+        <div class="row rv"><span>時間</span><b>数か月後に、反応を知る</b></div>
+        <div class="row rv"><span>お金</span><b>開発費が丸ごとムダに</b></div>
+        <div class="row rv"><span>外れたとき</span><b>一からやり直し</b></div>
+        <div class="row rv"><span>気持ち</span><b>原因が分からない</b></div>
+      </div>
+      <div class="col good">
+        <h3><i>✓</i>先に確かめた場合</h3>
+        <div class="row rv"><span>時間</span><b>1〜2週間で分かる</b></div>
+        <div class="row rv"><span>お金</span><b>12,000円〜</b></div>
+        <div class="row rv"><span>外れたとき</span><b>作る前に方向転換</b></div>
+        <div class="row rv"><span>気持ち</span><b>根拠を持って進める</b></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:30px"><a class="btn" href="#/contact">自分のアイデアを相談してみる</a></p>
+  </div>
+</section>
+<!-- LEAN -->
+<section>
+  <div class="wrap split">
+    <div>
+      <div class="kicker">LEAN STARTUP</div>
+      <h2>「作る → 測る → 学ぶ」を、<br>まるごと引き受けます。</h2>
+      <p class="lead">仮説の整理から、現場での聞き取り、<br>次の一手の提案まで。</p>
+    </div>
+    <svg class="cycle" viewBox="0 0 360 330" role="img" aria-label="作る・測る・学ぶのサイクルをすべて代行">
+<circle class="cyc-ring" cx="180" cy="160" r="105" fill="none" stroke="#9fb3f5" stroke-width="3" stroke-dasharray="8 10"/>
+<path d="M-8 -7 L8 0 L-8 7Z" fill="#2f5bea" transform="translate(270.9 107.5) rotate(60)"/>
+<path d="M-8 -7 L8 0 L-8 7Z" fill="#2f5bea" transform="translate(180.0 265.0) rotate(180)"/>
+<path d="M-8 -7 L8 0 L-8 7Z" fill="#2f5bea" transform="translate(89.1 107.5) rotate(300)"/>
+<rect x="134" y="145" width="92" height="30" rx="15" fill="#ffb020"/><text x="180" y="165" font-size="14" font-weight="800" text-anchor="middle" fill="#2b1d00">すべて代行</text>
+<g><circle class="cyc-pulse p0" cx="180.0" cy="55.0" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="180.0" cy="55.0" r="42" fill="#2f5bea"/><text x="180.0" y="53.0" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">作る</text><text x="180.0" y="72.0" font-size="10.5" text-anchor="middle" fill="#dfe6ff">仮説を整理</text></g>
+<g><circle class="cyc-pulse p1" cx="270.9" cy="212.5" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="270.9" cy="212.5" r="42" fill="#2f5bea"/><text x="270.9" y="210.5" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">測る</text><text x="270.9" y="229.5" font-size="10.5" text-anchor="middle" fill="#dfe6ff">現場で聞く</text></g>
+<g><circle class="cyc-pulse p2" cx="89.1" cy="212.5" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="89.1" cy="212.5" r="42" fill="#2f5bea"/><text x="89.1" y="210.5" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">学ぶ</text><text x="89.1" y="229.5" font-size="10.5" text-anchor="middle" fill="#dfe6ff">次の一手</text></g>
+</svg>
+  </div>
+</section>
+
+<div class="band">
+  <h2>その仮説、来週には答えが出ます。</h2>
+  <p>まずは30分の無料Zoomで。</p>
+  <a class="btn" href="#/contact">無料で相談する</a>
+</div>
+<section class="alt">
+  <div class="wrap">
+    <div class="kicker">MORE</div>
+    <h2>くわしく見る</h2>
+    <div class="explore">
+      <a class="exp rv" href="#/case"><div class="ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg></div><h3>実績</h3><p>観光客21組への聞き取り調査</p><span>実績を見る →</span></a>
+      <a class="exp rv" href="#/quality"><div class="ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>品質保証</h3><p>アンケート＋生の声の2つの納品物</p><span>品質保証を見る →</span></a>
+      <a class="exp rv" href="#/price"><div class="ico"><svg class="i" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h4"/></svg></div><h3>料金</h3><p>人数と時間を選ぶだけ</p><span>見積もりを試す →</span></a>
+    </div>
+  </div>
+</section>
+<!-- WHO -->
+<section>
+  <div class="wrap">
+    <div class="kicker">FOR YOU</div>
+    <h2>こんな方におすすめです</h2>
+    <div class="grid3">
+      <div class="card rv">
+        <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="70" y="40" width="150" height="90" rx="8" fill="#141a26"/><rect x="78" y="48" width="134" height="72" rx="4" fill="#fff"/><rect x="88" y="60" width="60" height="8" rx="4" fill="#2f5bea"/><rect x="88" y="76" width="100" height="6" rx="3" fill="#d3dbf5"/><rect x="88" y="88" width="80" height="6" rx="3" fill="#d3dbf5"/><path d="M60 130h170" stroke="#141a26" stroke-width="6" stroke-linecap="round"/><circle cx="252" cy="62" r="18" fill="#ffd9a8"/><rect x="234" y="84" width="36" height="46" rx="14" fill="#ffb020"/><g transform="translate(240 18)" fill="none" stroke="#ffb020" stroke-width="2.4" stroke-linecap="round"><path d="M12 4a7 7 0 0 0-4 12.7V20h8v-3.3A7 7 0 0 0 12 4z" fill="#fff8e6"/><path d="M9.5 23h5"/></g></svg>
+        <div class="body"><h3>これから起業する方</h3><p>作る前に、需要を確かめたい</p></div>
+      </div>
+      <div class="card rv">
+        <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="40" y="30" width="240" height="100" rx="10" fill="#fff"/><path d="M60 110 L110 86 L150 96 L200 60 L260 48" stroke="#2f5bea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="48" r="7" fill="#ffb020"/><rect x="60" y="42" width="70" height="8" rx="4" fill="#d3dbf5"/></svg>
+        <div class="body"><h3>起業したばかりの方</h3><p>次の一手を、若い声で決めたい</p></div>
+      </div>
+      <div class="card rv">
+        <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="80" y="62" width="160" height="70" fill="#fff"/><path d="M70 62 L90 34 H230 L250 62 Z" fill="#2f5bea"/><path d="M70 62h180" stroke="#fff" stroke-width="0"/><g fill="#ffb020"><path d="M70 62 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0"/></g><rect x="140" y="90" width="40" height="42" rx="4" fill="#d3dbf5"/><rect x="96" y="82" width="30" height="24" rx="3" fill="#eef2ff"/><rect x="194" y="82" width="30" height="24" rx="3" fill="#eef2ff"/></svg>
+        <div class="body"><h3>お店・個人事業主の方</h3><p>学生向け企画の声を集めたい</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<main class="page" data-page="case">
+<div class="phead"><div class="wrap"><div class="kicker">CASE STUDY</div><h1>調査実績</h1><p>実際に現場で聞き、仮説をひっくり返した例です。</p></div></div>
+<!-- CASE -->
+<section id="case">
+  <div class="wrap">
+    <div class="cs-hero rv">
+      <span class="cs-tag">自主調査｜京都駅・三条｜訪日観光客21組</span>
+      <h2>仮説は、外れていた。<br><em>でも、作る前に分かった。</em></h2>
+    </div>
+
+    <div class="cs-flip">
+      <div class="cs-card before rv">
+        <small>調査前の仮説</small>
+        <b>観光客は「言葉」に困っている<br>→ 翻訳サービスを作ろう</b>
+        <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#e0475b"/><path d="M20 20l20 20M40 20L20 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      </div>
+      <div class="cs-card after rv">
+        <small>現場で分かったこと</small>
+        <b>本当の壁は「日本独自のルール」<br>→ 現地の人が教える仕組みへ</b>
+        <svg class="cs-x" viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="#1a9b5c"/><path d="M18 31l8 8 16-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+
+    <div class="cs-vs">
+      <div class="vs-item">
+        <div class="vs-label">言葉に困っていた</div>
+        <div class="vs-num"><span class="cnt" data-to="5">0</span><small>組</small></div>
+        <div class="vs-track"><div class="vs-fill lang" style="--w:24%"></div></div>
+        <p>しかも多くは、翻訳アプリで解決済み</p>
+      </div>
+      <div class="vs-mid">VS</div>
+      <div class="vs-item hi">
+        <div class="vs-label">日本独自のルールに困っていた</div>
+        <div class="vs-num"><span class="cnt" data-to="9">0</span><small>組</small></div>
+        <div class="vs-track"><div class="vs-fill rule" style="--w:43%"></div></div>
+        <p>並び方・予約・ゴミ・免税など、翻訳では解決できない</p>
+      </div>
+    </div>
+
+    <div class="cs-result">
+      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg></div><b>開発前に判明</b><span>1行もコードを書く前</span></div>
+      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div><b>競合との正面衝突を回避</b><span>翻訳アプリはすでに多数</span></div>
+      <div class="res rv"><div class="res-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><b>新しい方向が決まった</b><span>翻訳ではない領域へ</span></div>
+    </div>
+
+    <div class="kpis cs-kpis">
+      <div class="kpi"><b><span class="cnt" data-to="21">0</span><small>組</small></b><span>聞き取り</span></div>
+      <div class="kpi"><b><span class="cnt" data-to="7">0</span><small>か国以上</small></b><span>回答者の国籍</span></div>
+      <div class="kpi"><b><span class="cnt" data-to="34">0</span><small>項目</small></b><span>困りごとカード</span></div>
+      <div class="kpi"><b><span class="cnt" data-to="3">0</span><small>言語</small></b><span>英・仏・西</span></div>
+    </div>
+
+    <details class="cs-more">
+      <summary>くわしいデータを見る</summary>
+      <div class="case-sec" style="padding:18px 4px 4px">
+        <h4><i>DATA</i>困りごとの多い順（複数回答・21組）</h4>
+        <div class="bars">
+            <div class="bar"><span>駅・乗り場・道を見つける</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
+            <div class="bar"><span>スタッフとの会話・言葉</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
+            <div class="bar"><span>飲食店（予約・時間・並び方）</span><div class="track"><div class="fill" style="--w:100%"></div></div><em>5</em></div>
+            <div class="bar"><span>ゴミ箱が見つからない</span><div class="track"><div class="fill" style="--w:80%"></div></div><em>4</em></div>
+            <div class="bar"><span>観光地・交通の混雑</span><div class="track"><div class="fill" style="--w:60%"></div></div><em>3</em></div>
+            <div class="bar"><span>免税の手続き</span><div class="track"><div class="fill" style="--w:60%"></div></div><em>3</em></div>
+            <div class="bar"><span>通信（eSIM・Wi-Fi）</span><div class="track"><div class="fill" style="--w:40%"></div></div><em>2</em></div>
+            <div class="bar mute"><span>特に困っていない</span><div class="track"><div class="fill" style="--w:60%"></div></div><em>3</em></div>
+          </div>
+      </div>
+    </details>
+
+    <p class="note" style="margin-top:14px">※回答者が特定されないよう、要約・匿名化して掲載しています。</p>
+    <p style="text-align:center;margin-top:28px"><a class="btn" href="#/contact">あなたの仮説も、作る前に確かめる</a></p>
+  </div>
+</section>
+
+</main>
+<main class="page" data-page="quality">
+<div class="phead"><div class="wrap"><div class="kicker">QUALITY</div><h1>品質保証</h1><p>アンケートの数字と、選択肢では拾えない生の声。その両方を、ごまかしのないやり方で集めます。</p></div></div>
+<!-- SERVICE -->
+<section id="service">
+  <div class="wrap">
+    <div class="kicker">SERVICE</div>
+    <h2>運営者が自ら現場に立ち、<br>一人ひとりに直接聞きます。</h2>
+    <p class="lead">本人が現場で聞き、「なぜ？」まで深掘り。<br>録音して、数字と生の声にまとめます。</p>
+    <div class="quality">
+      <div>
+        <span class="tag">QUALITY</span>
+        <h3>回答者は、同志社大学など<br>京都の大学生に特化。</h3>
+        <p>条件に合う学生を選んで直接聞くから、<br>一つひとつの回答に理由があります。</p>
+      </div>
+      <ul>
+        <li><b>✓</b> 学年・学部・留学生など、聞きたい条件で選べる</li>
+        <li><b>✓</b> ポイント目当ての流し読み回答が入らない</li>
+        <li><b>✓</b> 若い世代の、買う・買わないの本音が分かる</li>
+      </ul>
+    </div>
+    <h3 class="sub-h">お渡しするもの</h3>
+    <div class="deliv2">
+      <div class="dv anim">
+        <div class="dv-no">納品物 1</div><h4>アンケート回答リスト</h4><p>全回答を集計表で。設問ごとの割合もひと目で。</p>
+        <svg class="dv-art" viewBox="0 0 360 170">
+          <rect x="10" y="10" width="200" height="150" rx="10" fill="#fff" stroke="#d3dbf5"/>
+          <rect x="10" y="10" width="200" height="28" rx="10" fill="#eef2ff"/><rect x="10" y="28" width="200" height="10" fill="#eef2ff"/>
+          <text x="24" y="29" font-size="11" font-weight="700" fill="#141a26">No</text><text x="58" y="29" font-size="11" font-weight="700" fill="#141a26">使いたい？</text><text x="138" y="29" font-size="11" font-weight="700" fill="#141a26">いくら？</text>
+          <g class="row r1"><text x="26" y="60" font-size="11" fill="#596275">1</text><rect x="58" y="51" width="56" height="12" rx="6" fill="#2f5bea"/><text x="138" y="60" font-size="11" fill="#141a26">500円</text></g>
+          <g class="row r2"><text x="26" y="86" font-size="11" fill="#596275">2</text><rect x="58" y="77" width="56" height="12" rx="6" fill="#9fb3f5"/><text x="138" y="86" font-size="11" fill="#141a26">300円</text></g>
+          <g class="row r3"><text x="26" y="112" font-size="11" fill="#596275">3</text><rect x="58" y="103" width="56" height="12" rx="6" fill="#2f5bea"/><text x="138" y="112" font-size="11" fill="#141a26">800円</text></g>
+          <g class="row r4"><text x="26" y="138" font-size="11" fill="#596275">4</text><rect x="58" y="129" width="56" height="12" rx="6" fill="#c4cde6"/><text x="138" y="138" font-size="11" fill="#141a26">0円</text></g>
+          <g transform="translate(232 24)">
+            <rect width="118" height="136" rx="10" fill="#fff" stroke="#d3dbf5"/>
+            <text x="12" y="22" font-size="11" font-weight="700" fill="#141a26">使いたい？</text>
+            <rect class="hb h1" x="12" y="36" width="66" height="14" rx="4" fill="#2f5bea"/><text class="lbl l1" x="82" y="47" font-size="10" fill="#596275">62%</text>
+            <rect class="hb h2" x="12" y="60" width="34" height="14" rx="4" fill="#9fb3f5"/><text class="lbl l2" x="50" y="71" font-size="10" fill="#596275">26%</text>
+            <rect class="hb h3" x="12" y="84" width="16" height="14" rx="4" fill="#c4cde6"/><text class="lbl l3" x="32" y="95" font-size="10" fill="#596275">12%</text>
+            <text x="12" y="122" font-size="9.5" fill="#596275">n=100</text>
+          </g>
+        </svg>
+      </div>
+      <div class="dv anim">
+        <div class="dv-no">納品物 2</div><h4>アンケートでは拾えない「生の声」</h4><p>録音から、理由・本音・意外な意見をまとめて。<b>最低5人分を保証</b>（50人以上は人数÷10人分）。<br><span style="color:var(--ink)">音声データではなく、読みやすい文書（ドキュメント）でお渡しします。</span></p>
+        <svg class="dv-art" viewBox="0 0 360 170">
+          <g transform="translate(14 46)">
+            <circle cx="34" cy="34" r="34" fill="#eef2ff"/>
+            <rect x="26" y="14" width="16" height="28" rx="8" fill="#2f5bea"/><path d="M18 34a16 16 0 0 0 32 0" stroke="#2f5bea" stroke-width="3" fill="none"/><path d="M34 50v8" stroke="#2f5bea" stroke-width="3"/>
+            <g class="wave"><rect x="80" y="26" width="5" height="16" rx="2.5" fill="#2f5bea"/><rect x="90" y="18" width="5" height="32" rx="2.5" fill="#2f5bea"/><rect x="100" y="24" width="5" height="20" rx="2.5" fill="#2f5bea"/><rect x="110" y="14" width="5" height="40" rx="2.5" fill="#2f5bea"/><rect x="120" y="22" width="5" height="24" rx="2.5" fill="#2f5bea"/></g>
+          </g>
+          <g class="bub b1"><rect x="160" y="14" width="190" height="40" rx="14" fill="#eef2ff"/><text x="174" y="38" font-size="11.5" fill="#141a26">友達が使ってるかで決める</text></g>
+          <g class="bub b2"><rect x="176" y="64" width="174" height="40" rx="14" fill="#fff8e6"/><text x="190" y="88" font-size="11.5" fill="#141a26">週1なら使いたいかも</text></g>
+          <g class="bub b3"><rect x="160" y="114" width="190" height="40" rx="14" fill="#e9f8f0"/><text x="174" y="138" font-size="11.5" fill="#141a26">学割ならすぐ試したい</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<main class="page" data-page="price">
+<div class="phead"><div class="wrap"><div class="kicker">PRICE</div><h1>料金・お見積り</h1><p>人数と回答時間を選ぶだけで、目安の金額が分かります。</p></div></div>
+<!-- PRICE -->
+<section id="price">
+  <div class="wrap">
+    
+    <div class="trial">
+      <div class="trial-l">
+        <span class="trial-tag">はじめての方に</span>
+        <h3>らくらくお試しプラン</h3>
+        <ul>
+          <li><b>大学生20人</b>に現場で聞き取り（回答3分まで）</li>
+          <li><b>アンケートのフォーム作成</b>込み</li>
+          <li><b>生の声 5人分を保証</b></li>
+          <li>回答リスト＋生の声のまとめを納品</li>
+        </ul>
+      </div>
+      <div class="trial-r">
+        <div class="trial-was">通常 22,600円相当</div>
+        <div class="trial-price">20,000<small>円</small></div>
+        <a class="btn" href="#/contact" data-plan="らくらくお試しプラン（20,000円）">このプランで相談する</a>
+      </div>
+    </div>
+    <h3 class="custom-h">人数・時間を自由に決める</h3>
+    <div class="formula">
+      <div class="fx"><span class="fx-l">お見積り</span><b>人数</b><i>×</i><b>回答時間</b></div>
+      <p>問題数ではなく、回答時間で決まります。</p>
+    </div>
+
+    <div class="calc">
+      <label for="n">何人に聞きたいですか？</label>
+      <div class="calc-row">
+        <input type="range" id="n" min="10" max="150" step="5" value="50">
+        <output id="nOut">50人</output>
+      </div>
+      <label style="display:block;margin-top:16px">1人あたりの回答時間（深掘りの質問を含む）</label>
+      <div class="tsel" id="tsel">
+        <button type="button" data-k="470">1分</button>
+        <button type="button" data-k="500">2分</button>
+        <button type="button" data-k="530" class="on">3分</button>
+        <button type="button" data-k="570">4分</button>
+        <button type="button" data-k="600">5分</button>
+        <button type="button" data-k="0">6分以上<small>要相談</small></button>
+      </div>
+      <label style="display:block;margin-top:16px">アンケートのフォーム</label>
+      <div class="tsel two" id="fsel">
+        <button type="button" data-f="0" class="on">ご自身で用意<small>＋0円</small></button>
+        <button type="button" data-f="5000">こちらで作成<small>＋5,000円</small></button>
+      </div>
+      <div class="calc-voice">生の声の保証：<b id="voiceN">5人</b><span>（最低5人、50人以上は人数÷10・切り上げ）</span></div>
+      <div class="calc-total"><span id="calcExp">50人・回答3分 =</span><b id="calcSum">33,500円</b></div>
+    </div>
+
+    <div class="ptables">
+      <div class="pt">
+        <h4>料金のめやす（回答3分の場合）</h4>
+        <table>
+          <tr><td>10人</td><td>12,300円</td></tr>
+          <tr><td>20人</td><td>17,600円</td></tr>
+          <tr><td>50人</td><td>33,500円</td></tr>
+          <tr><td>100人</td><td>60,000円</td></tr>
+        </table>
+        <p class="note">生の声は最低5人分を保証。50人以上は「人数÷10（切り上げ）」人分を保証します。</p>
+        <h4 style="margin-top:18px">オプション</h4>
+        <table><tr><td>フォームをこちらで作成</td><td>＋5,000円</td></tr></table>
+      </div>
+      <div class="pt">
+        <h4>料金に含まれる、運営者の仕事</h4>
+        <ul class="work">
+          <li>打ち合わせと、確かめたいことの整理</li>
+          <li>質問の設計と確認</li>
+          <li>現場での声かけ・回答・深掘りの質問</li>
+          <li>録音の書き起こし</li>
+          <li>回答者への謝礼</li>
+          <li>回答リストと生の声のまとめ、納品</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">※京都・大阪近郊以外での聞き取りは、交通費をご相談させてください。</p>
+    <p style="text-align:center;margin-top:24px"><a class="btn" href="#/contact">この金額で相談する</a></p>
+  </div>
+</section>
+
+</main>
+<main class="page" data-page="contact">
+<div class="phead"><div class="wrap"><div class="kicker">CONTACT</div><h1>無料相談</h1><p>30分の無料Zoomで、確かめたいことを一緒に整理しましょう。</p></div></div>
+<!-- FLOW -->
+<section>
+  <div class="wrap">
+    <div class="kicker">FLOW</div>
+    <h2>ご依頼の流れ</h2>
+    <ol class="flow">
+      <li class="rv"><div><b>フォーム送信</b><span>文字でも音声でもOK</span></div></li>
+      <li class="rv"><div><b>無料Zoom（30分）</b><span>人数を決めて見積もり</span></div></li>
+      <li class="rv"><div><b>仮払い</b><span>代金は第三者が一時預かり</span></div></li>
+      <li class="rv"><div><b>現場で聞き取り</b><span>本人がアンケート＋深掘り</span></div></li>
+      <li class="rv"><div><b>納品</b><span>確認後に、お支払い確定</span></div></li>
+    </ol>
+  </div>
+</section>
+<section id="contact">
+  <div class="wrap">
+    <h2>相談フォーム</h2>
+    <p style="color:var(--sub);margin:0">2営業日以内に、Zoom打ち合わせの候補日をメールでお送りします。</p>
+
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="name">お名前<span class="req">必須</span></label>
+        <input type="text" id="name" name="お名前" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">メールアドレス<span class="req">必須</span></label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="biz">事業の内容（ひとことで）</label>
+        <input type="text" id="biz" name="事業内容" placeholder="例：大学生向けの食事サブスクを準備中">
+      </div>
+      <div class="field">
+        <label for="msg">ご相談内容<span class="req">必須</span></label>
+        <textarea id="msg" name="相談内容" required placeholder="確かめたいこと、聞きたい相手、時期など。まとまっていなくて大丈夫です。"></textarea>
+        <div class="voice-row">
+          <button type="button" class="mic" id="mic">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+            <span id="micLabel">音声で入力する</span>
+          </button>
+          <span class="vstat" id="vstat">話した内容が、そのまま上の欄に入ります。</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="plan">聞きたい人数の目安</label>
+        <select id="plan" name="人数">
+          <option>まだ決めていない</option>
+          <option>らくらくお試しプラン（20人・20,000円）</option>
+          <option>20人くらい（17,600円〜）</option>
+          <option>50人くらい（33,500円〜）</option>
+          <option>100人くらい（60,000円〜）</option>
+          <option>100人より多い</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>アンケートの作成</label>
+        <div class="radios">
+          <label><input type="radio" name="作成" value="おまかせ" checked> こちらで作成してほしい（＋5,000円）</label>
+          <label><input type="radio" name="作成" value="自分で作成済み・作成予定"> 自分で作ったGoogleフォームを使う（追加料金なし）</label>
+        </div>
+        <div class="sharebox" id="sharebox" hidden>
+          Googleフォームの右上「︙」→「共同編集者を追加」から、<code id="shareMail">（運営者のメール）</code> を追加してください。リンクがあれば下に貼ってください。
+          <input type="url" name="フォームURL" placeholder="https://forms.gle/..." style="margin-top:10px">
+        </div>
+      </div>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn" type="submit" id="send" style="width:100%;padding:16px">無料で相談する</button>
+      <div class="done" id="done" hidden>送信しました。ありがとうございます。2営業日以内にご連絡します。</div>
+      <div class="err" id="err" hidden></div>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    運営：李 徳潤（個人事業）｜京都府京田辺市　·　© 学生の声リサーチ
+  </div>
+</footer>
+
+<div class="float" id="float"><a class="btn" href="#/contact">無料で相談する</a></div>
+<script>
+/* ===== 設定 ===== */
+// 相談メールを受け取るアドレス。自分のメールに書き換えてください。
+// 初回の送信時に FormSubmit から確認メールが届くので、リンクを押して有効化します。
+const RECEIVE_EMAIL = "your-email@example.com";
+/* ================= */
+
+document.getElementById('shareMail').textContent =
+  RECEIVE_EMAIL.includes('example.com') ? '（運営者のメール）' : RECEIVE_EMAIL;
+
+// フォーム作成の選択
+document.querySelectorAll('input[name="作成"]').forEach(r =>
+  r.addEventListener('change', () => {
+    document.getElementById('sharebox').hidden =
+      document.querySelector('input[name="作成"]:checked').value === 'おまかせ';
+  }));
+
+// 音声入力
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = document.getElementById('mic'), micLabel = document.getElementById('micLabel'),
+      vstat = document.getElementById('vstat'), msg = document.getElementById('msg');
+let rec = null, listening = false, base = '';
+if (!SR) {
+  mic.disabled = true; mic.style.opacity = .5;
+  vstat.textContent = 'このブラウザは音声入力に対応していません（Chrome・Safari推奨）。';
+} else {
+  rec = new SR(); rec.lang = 'ja-JP'; rec.interimResults = true; rec.continuous = true;
+  rec.onresult = e => {
+    let fin = '', tmp = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      e.results[i].isFinal ? fin += t : tmp += t;
+    }
+    if (fin) { base += fin; }
+    msg.value = base + tmp;
+  };
+  rec.onend = () => { if (listening) { try { rec.start(); } catch(_){} } };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      stop(); vstat.textContent = 'マイクの使用が許可されていません。ブラウザの設定で許可してください。';
+    }
+  };
+  mic.addEventListener('click', () => listening ? stop() : start());
+}
+function start(){
+  base = msg.value ? msg.value.replace(/\s*$/, '') + (msg.value.trim() ? '\n' : '') : '';
+  try { rec.start(); } catch(_){}
+  listening = true; mic.classList.add('on'); micLabel.textContent = '話し終わったら押す';
+  vstat.textContent = '聞き取り中…';
+}
+function stop(){
+  listening = false; try { rec && rec.stop(); } catch(_){}
+  mic.classList.remove('on'); micLabel.textContent = '音声で入力する';
+  vstat.textContent = '必要なら文字を直してから送信してください。';
+}
+
+// 送信（FormSubmit 経由でメールに届く）
+const f = document.getElementById('f'), sendBtn = document.getElementById('send'),
+      done = document.getElementById('done'), err = document.getElementById('err');
+f.addEventListener('submit', async e => {
+  e.preventDefault(); err.hidden = true;
+  if (listening) stop();
+  const req = ['name','email','msg'].map(id => document.getElementById(id));
+  const empty = req.find(el => !el.value.trim());
+  if (empty) { err.textContent = '必須の項目を入力してください。'; err.hidden = false; empty.focus(); return; }
+  if (!/^\S+@\S+\.\S+$/.test(req[1].value)) { err.textContent = 'メールアドレスの形を確認してください。'; err.hidden = false; return; }
+  if (RECEIVE_EMAIL.includes('example.com')) {
+    err.textContent = '（運営者へ）まだ受け取り先メールが設定されていません。ページ内の RECEIVE_EMAIL を書き換えてください。';
+    err.hidden = false; return;
+  }
+  const data = Object.fromEntries(new FormData(f));
+  data._subject = '【学生の声リサーチ】新しい相談：' + data['お名前'];
+  data._template = 'table';
+  sendBtn.disabled = true; sendBtn.textContent = '送信中…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(RECEIVE_EMAIL), {
+      method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error(r.status);
+    f.querySelectorAll('.field').forEach(x => x.hidden = true);
+    sendBtn.hidden = true; done.hidden = false;
+  } catch (_) {
+    err.innerHTML = '送信できませんでした。お手数ですが <a href="mailto:' + RECEIVE_EMAIL + '">' + RECEIVE_EMAIL + '</a> まで直接ご連絡ください。';
+    err.hidden = false; sendBtn.disabled = false; sendBtn.textContent = '無料で相談する';
+  }
+});
+// 見積もり計算
+const nIn=document.getElementById('n'),nOut=document.getElementById('nOut'),cs=document.getElementById('calcSum'),ce=document.getElementById('calcExp');
+let tk=530,fee=0;const yen=v=>v.toLocaleString('ja-JP')+'円';const BASE=7000;
+function calc(){const n=+nIn.value;nOut.textContent=n+'人';document.getElementById('voiceN').textContent=(n>=50?Math.ceil(n/10):5)+'人';
+if(tk===0){ce.textContent='6分以上の場合は';cs.textContent='要相談';return;}
+const tm=document.querySelector('#tsel button.on').textContent.trim();ce.textContent=n+'人・回答'+tm+(fee?' ＋ フォーム作成':'')+' =';cs.textContent=yen(BASE+tk*n+fee);}
+document.querySelectorAll('#fsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#fsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');fee=+btn.dataset.f;calc();}));
+document.querySelectorAll('#tsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#tsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');tk=+btn.dataset.k;calc();}));
+nIn.addEventListener('input',calc);calc();
+// プランボタンから相談フォームの選択肢を選ぶ
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('plan');[...sel.options].forEach(o=>{if(o.text.startsWith('らくらく'))sel.value=o.value;});}));
+// 汎用：見えたら表示・数字カウント・グラフ
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(sib.indexOf(el)*0.12)+'s');});
+document.querySelectorAll('.bars .bar').forEach((el,i)=>el.querySelector('.fill').style.setProperty('--d',(i*0.08)+'s'));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io2.unobserve(t);
+  if(t.classList.contains('kpis')||t.classList.contains('cs-vs'))t.querySelectorAll('.cnt').forEach(c=>{const to=+c.dataset.to;let st=null;const step=ts=>{if(!st)st=ts;const k=Math.min((ts-st)/900,1);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+}),{threshold:.25});
+document.querySelectorAll('.rv,.bars,.kpis,.probsvg,.flow,.cs-vs').forEach(el=>io2.observe(el));
+document.querySelectorAll('.cs-more').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)d.querySelector('.bars').classList.add('in');}));
+// 約束カードのアニメーション（見えたら開始）
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.35});
+document.querySelectorAll('.pr2,.dv.anim').forEach(el=>io.observe(el));
+// ページ切り替え
+const fl=document.getElementById("float");
+function route(){
+  let p=(location.hash.replace(/^#\/?/,'')||'home');
+  if(!document.querySelector('.page[data-page="'+p+'"]')) p='home';
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('show',x.dataset.page===p));
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  fl.classList.toggle('hide',p==='contact');
+  document.title=({home:'',case:'実績｜',quality:'品質保証｜',price:'料金｜',contact:'無料相談｜'}[p]||'')+'学生の声リサーチ｜作る前に、大学生の本音で確かめる需要調査';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
