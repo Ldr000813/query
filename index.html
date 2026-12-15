@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>学生の声リサーチ｜大学生アンケートで、作る前に需要を確かめる</title>
+<title>学生の声リサーチ｜大学生インタビューで、作る前に確かめる</title>
 <style>
 :root{
   --ink:#141a26; --sub:#596275; --line:#e3e6ec; --bg:#f6f7fa;
@@ -80,7 +80,7 @@ h2{font-size:clamp(23px,3vw,32px);line-height:1.45;margin:6px 0 14px}
 .band h2{color:#fff;margin:0 0 8px}
 .band p{color:#dfe6ff;margin:0 0 24px}
 /* who */
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
 .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .card svg{display:block;width:100%;height:auto;background:#eef2ff}
 .card .body{padding:18px 20px}
@@ -663,6 +663,53 @@ h1,h2,h3,.bridge p,.lead{text-wrap:balance}
 @media(max-width:600px){.due-c{padding:16px 8px}.due-c b{font-size:16px}.due-c small{font-size:11px}.due-ico{width:40px;height:40px}}
 .due-lim{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:#9a5b00;margin-top:4px}
 .tsel button.off{opacity:.4;cursor:not-allowed}
+/* plans3 */
+.plans3{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;max-width:820px;margin-left:auto;margin-right:auto}
+@media(max-width:700px){.plans3{grid-template-columns:1fr}}
+.p3{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:30px 26px 26px;text-align:center}
+.p3.main{border:2px solid var(--brand);box-shadow:0 14px 34px rgba(47,91,234,.14)}
+.p3-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#2b1d00;font-size:12px;font-weight:800;padding:3px 12px;border-radius:999px;white-space:nowrap}
+.p3-tag.blue{background:var(--brand);color:#fff}
+.p3 h3{margin:4px 0 6px;font-size:19px}
+.p3-price{font-size:42px;font-weight:800;line-height:1.15}
+.p3-price small{font-size:17px}
+.p3-sub{color:var(--sub);font-size:14px;margin:4px 0 14px}
+.p3 ul{list-style:none;padding:0;margin:0 0 20px;text-align:left;display:grid;gap:8px}
+.p3 li{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.p3 li svg{color:var(--brand);flex:none}
+.p3 .btn{width:100%;justify-content:center}
+.nda{display:flex;gap:12px;align-items:flex-start;margin-top:14px;background:#fff;border:1.5px solid #b9cbff;border-radius:14px;padding:14px 16px;font-size:14px;color:var(--sub)}
+.nda svg{color:var(--brand);flex:none;margin-top:2px}
+.nda b{display:block;color:var(--ink);font-size:15px}
+.qnote{font-size:12px;color:#9fb0d8;margin-top:10px}
+/* hero interview illustration */
+.hv .hv-b1,.hv .hv-b2,.hv .hv-b3{opacity:0;transform-box:fill-box;transform-origin:bottom center;animation:hvpop .5s cubic-bezier(.3,1.5,.6,1) forwards}
+.hv .hv-b1{animation-delay:1.3s}.hv .hv-b2{animation-delay:2.1s}.hv .hv-b3{animation-delay:2.8s}
+@keyframes hvpop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.hv .hv-dot{animation:blink 1.2s infinite}
+.hv .hv-tap{transform-box:fill-box;transform-origin:center;animation:tap 2.4s ease-out 2.4s infinite;opacity:0}
+@keyframes tap{0%{opacity:.9;transform:scale(.5)}60%,100%{opacity:0;transform:scale(1.8)}}
+.hero.played .hv .hv-b1,.hero.played .hv .hv-b2,.hero.played .hv .hv-b3{animation:none!important;opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.hv *{animation:none!important;opacity:1!important;transform:none!important}}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+.flinks a{color:var(--sub);text-decoration:none;font-size:13px}
+.flinks a:hover{color:var(--brand);text-decoration:underline}
+.legal{font-size:14px;line-height:1.8;color:var(--ink)}
+.legal h4{margin:18px 0 4px;font-size:15px}
+.legal p{margin:0 0 8px;color:#3a4252}
+.lg-date{color:var(--sub)!important;font-size:12.5px;margin-top:16px!important}
+.lg-t{width:100%;border-collapse:collapse;font-size:14px}
+.lg-t th{text-align:left;white-space:nowrap;vertical-align:top;padding:10px 14px 10px 0;color:var(--sub);font-weight:700;width:130px}
+.lg-t td{padding:10px 0;border-top:1px solid var(--line)}
+.lg-t th{border-top:1px solid var(--line)}
+@media(max-width:600px){.lg-t th{width:96px;font-size:12.5px}.lg-t td{font-size:13px}}
+.hv .hv-b4{opacity:0;transform-box:fill-box;transform-origin:bottom center;animation:hvpop .5s cubic-bezier(.3,1.5,.6,1) 2.5s forwards}
+.hv .hv-b2{animation-delay:1.9s!important}.hv .hv-b3{animation-delay:3s!important}
+.hv .td{animation:typing 1.2s ease-in-out infinite}
+.hv .t2{animation-delay:.2s}.hv .t3{animation-delay:.4s}
+@keyframes typing{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.hv .td{transform-box:fill-box}
+.hero.played .hv .hv-b4{animation:none!important;opacity:1!important;transform:none!important}
 /* ===== modal ===== */
 .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
 .modal-bg{position:absolute;inset:0;background:rgba(15,27,61,.55);backdrop-filter:blur(3px);animation:fadein .2s ease}
@@ -761,36 +808,64 @@ body.lock .float{display:none}
 <!-- HERO -->
 <header class="hero"><div class="wrap">
   <div>
-    <span class="pre h-in d0">同志社大学など京都の大学生アンケートで確かめる、需要調査</span>
+    <span class="pre h-in d0">学生向けサービスを作る企業のための、大学生インタビュー代行</span>
     <h1 class="h-anim"><span class="nw l1">作ってから</span><br><span class="nw l2"><span class="strike2">「誰も欲しくなかった」</span>と知るか。</span><br><span class="nw l3"><em>作る前に、知るか。</em></span></h1>
-    <div class="tgt h-in d4"><span>起業・新規事業</span><span>飲食店の新メニュー</span><span>イベント集客</span><span>店舗の集客</span><span>なぜ選ばれない？</span><span>学生向け商品</span><span>留学生向け</span></div>
+    <div class="tgt h-in d4"><span>起業・新規事業</span><span>学生向けアプリ</span><span>採用・インターン</span><span>大学周辺のお店</span><span>なぜ選ばれない？</span><span>飲食店の新メニュー</span><span>留学生向け</span></div>
     <a class="btn h-in d5 h-cta" href="#/contact">無料で相談する <small>（30分Zoom）</small></a>
-    <div class="sub h-in d6"><span><b>✓</b> 相談無料</span><span><b>✓</b> アンケート＋生の声</span><span><b>✓</b> 仮払いで安心</span></div>
+    <div class="sub h-in d6"><span><b>✓</b> 相談無料</span><span><b>✓</b> 1対1で15分インタビュー</span><span><b>✓</b> 秘密保持あり</span></div>
   </div>
-  <!-- hero illustration: dashboard + phones -->
-  <svg viewBox="0 0 440 360" role="img" aria-label="アンケート結果のダッシュボードとスマホの回答画面">
-    <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#6b4ff0"/></linearGradient></defs>
-    <circle cx="330" cy="150" r="105" fill="#1d2c5e" opacity=".6"/>
-    <rect x="30" y="40" width="330" height="230" rx="16" fill="#fff"/>
-    <rect x="30" y="40" width="330" height="36" rx="16" fill="#eef2ff"/><rect x="30" y="60" width="330" height="16" fill="#eef2ff"/>
-    <circle cx="52" cy="58" r="5" fill="#e0475b"/><circle cx="68" cy="58" r="5" fill="#ffb020"/><circle cx="84" cy="58" r="5" fill="#1a9b5c"/>
-    <text x="54" y="104" font-size="13" font-weight="700" fill="#141a26">「このサービスを使いたい？」n=100</text>
-    <rect class="hb0" x="54" y="120" width="210" height="18" rx="5" fill="url(#g1)"/><text x="272" y="134" font-size="12" fill="#596275">使いたい 62%</text>
-    <rect class="hb0" x="54" y="146" width="88" height="18" rx="5" fill="#9fb3f5"/><text x="150" y="160" font-size="12" fill="#596275">どちらでも 26%</text>
-    <rect class="hb0" x="54" y="172" width="40" height="18" rx="5" fill="#d3dbf5"/><text x="102" y="186" font-size="12" fill="#596275">いらない 12%</text>
-    <rect x="54" y="206" width="282" height="46" rx="10" fill="#fff8e6"/>
-    <text x="68" y="226" font-size="12" font-weight="700" fill="#9a5b00">次の一手</text>
-    <text x="68" y="243" font-size="11.5" fill="#5b4a20">月500円以下が多数 → 低価格で試作</text>
-    <g transform="translate(300 150)">
-      <rect width="110" height="200" rx="18" fill="#141a26"/><rect x="7" y="12" width="96" height="176" rx="12" fill="#fff"/>
-      <rect x="18" y="28" width="74" height="8" rx="4" fill="#d3dbf5"/>
-      <text x="18" y="56" font-size="10" font-weight="700" fill="#141a26">Q3. いくらなら</text><text x="18" y="70" font-size="10" font-weight="700" fill="#141a26">払いますか？</text>
-      <rect x="18" y="82" width="74" height="18" rx="6" fill="#eef2ff"/><rect x="18" y="106" width="74" height="18" rx="6" fill="url(#g1)"/>
-      <rect x="18" y="130" width="74" height="18" rx="6" fill="#eef2ff"/>
-      <text x="26" y="119" font-size="9" fill="#fff">500円まで</text>
-      <rect x="18" y="160" width="74" height="16" rx="8" fill="#ffb020"/>
+  <!-- hero illustration: interview in progress -->
+  <svg class="hv" viewBox="0 0 440 360" role="img" aria-label="大学生に1対1でインタビューしている様子">
+    <defs>
+      <linearGradient id="hvg" x1="0" x2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#6b4ff0"/></linearGradient>
+      <filter id="hvs" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".25"/></filter>
+    </defs>
+    <circle cx="230" cy="190" r="150" fill="#1d2c5e" opacity=".6"/>
+    <!-- REC badge -->
+    <g class="hv-rec" filter="url(#hvs)"><rect x="20" y="16" width="102" height="30" rx="15" fill="#fff"/>
+      <circle class="hv-dot" cx="38" cy="31" r="6" fill="#e0475b"/><text x="50" y="36" font-size="12" font-weight="800" fill="#141a26">REC</text><text x="82" y="36" font-size="12" font-weight="700" fill="#596275" class="hv-time">12:40</text></g>
+    <!-- student (left) -->
+    <g>
+      <rect x="62" y="186" width="92" height="96" rx="34" fill="#ffb020"/>
+      <circle cx="108" cy="152" r="30" fill="#f3c9a0"/>
+      <path d="M78 146c0-22 14-34 32-34s30 12 30 30c-10-8-22-10-34-8-10 2-20 6-28 12z" fill="#3a2a22"/>
+      <!-- phone in hand -->
+      <rect x="138" y="196" width="30" height="50" rx="6" fill="#141a26" transform="rotate(-12 153 221)"/>
+      <rect x="142" y="201" width="22" height="38" rx="3" fill="#eef2ff" transform="rotate(-12 153 221)"/>
+      <path d="M128 232c10 2 18 0 24-6" stroke="#f3c9a0" stroke-width="12" stroke-linecap="round" fill="none"/>
     </g>
-    <text x="300" y="368" font-size="0">.</text>
+    <!-- interviewer (right) -->
+    <g>
+      <rect x="290" y="186" width="96" height="96" rx="34" fill="#0b1430"/>
+      <rect x="290" y="186" width="96" height="96" rx="34" fill="none" stroke="#3b4a7a" stroke-width="2"/>
+      <circle cx="338" cy="152" r="30" fill="#ffd9a8"/>
+      <path d="M308 144c2-20 16-30 32-30 18 0 30 12 30 28-8-6-18-10-30-10-12 0-24 4-32 12z" fill="#141a26"/>
+      <!-- notebook -->
+      <rect x="276" y="214" width="40" height="50" rx="4" fill="#fff" transform="rotate(8 296 239)"/>
+      <path d="M284 226h22M284 234h22M284 242h14" stroke="#c4cde6" stroke-width="2.5" stroke-linecap="round" transform="rotate(8 296 239)"/>
+    </g>
+    <!-- table + laptop -->
+    <rect x="30" y="276" width="390" height="14" rx="7" fill="#c4cde6"/>
+    <g filter="url(#hvs)">
+      <rect x="168" y="196" width="112" height="74" rx="8" fill="#141a26"/>
+      <rect x="174" y="202" width="100" height="62" rx="4" fill="#fff"/>
+      <rect x="182" y="210" width="44" height="6" rx="3" fill="url(#hvg)"/>
+      <rect x="182" y="222" width="84" height="4" rx="2" fill="#d3dbf5"/><rect x="182" y="230" width="64" height="4" rx="2" fill="#d3dbf5"/>
+      <rect class="hv-cta" x="182" y="242" width="40" height="12" rx="6" fill="#ffb020"/>
+      <circle class="hv-tap" cx="214" cy="248" r="7" fill="none" stroke="#e0475b" stroke-width="2"/>
+      <path d="M156 270h136l-8 8H164z" fill="#2a3556"/>
+    </g>
+    <!-- bubbles -->
+    <g class="hv-b1" filter="url(#hvs)"><rect x="176" y="16" width="246" height="40" rx="14" fill="#fff"/>
+      <text x="192" y="41" font-size="13" font-weight="800" fill="#141a26">このサービス、使おうと思いますか？</text></g>
+    <g class="hv-b4" filter="url(#hvs)"><rect x="262" y="66" width="128" height="38" rx="14" fill="#fff"/><path d="M326 104l8 14 6-14z" fill="#fff"/>
+      <text x="282" y="90" font-size="13" font-weight="800" fill="#2346bf">なぜですか？</text></g>
+    <g class="hv-b2" filter="url(#hvs)"><rect x="52" y="64" width="112" height="42" rx="16" fill="url(#hvg)"/><path d="M96 106l4 14 10-14z" fill="#4a55ee"/>
+      <circle class="td t1" cx="86" cy="85" r="5" fill="#fff"/><circle class="td t2" cx="108" cy="85" r="5" fill="#fff"/><circle class="td t3" cx="130" cy="85" r="5" fill="#fff"/></g>
+    <g class="hv-b3">
+      <rect x="28" y="304" width="222" height="36" rx="10" fill="#fff8e6"/>
+      <text x="42" y="327" font-size="12" font-weight="800" fill="#9a5b00"><tspan class="w1">Why</tspan><tspan dx="6" class="w2">What</tspan><tspan dx="6" class="w3">When</tspan><tspan dx="6" class="w4">Where</tspan><tspan dx="6" class="w5">How</tspan></text>
+      <rect x="262" y="304" width="152" height="36" rx="10" fill="#f4f7ff"/><text x="276" y="327" font-size="12" font-weight="800" fill="#2346bf">1対1 · 15分 · 録音あり</text></g>
   </svg>
 </div>
   <a class="scroll-cue" href="#ch1" aria-label="下へ"><span></span></a>
@@ -801,7 +876,7 @@ body.lock .float{display:none}
   <div class="wrap split">
     <div>
       <div class="chap"><span>01</span>問題</div>
-      <h2 class="big">その「いいね」は、<br>お金を払う人の声ですか？</h2>
+      <h2 class="big">その学生向けサービス、<br>本当に学生は使いますか？</h2>
     </div>
     <svg class="probsvg fig" viewBox="0 0 540 400" role="img" aria-label="先に確かめる道と、確かめずに作る道の比較">
       <defs><linearGradient id="blueArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5bea" stop-opacity=".16"/><stop offset="1" stop-color="#2f5bea" stop-opacity="0"/></linearGradient><filter id="sh1" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f1b3d" flood-opacity=".12"/></filter></defs>
@@ -815,7 +890,7 @@ body.lock .float{display:none}
       <path class="pd pd2" d="M90 210 C130 210 150 232 175 232 C250 232 300 120 480 96" fill="none" stroke="#2f5bea" stroke-width="5" stroke-linecap="round"/>
       <g filter="url(#sh1)"><rect x="34" y="192" width="76" height="36" rx="18" fill="#141a26"/></g><text x="72" y="215" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">アイデア</text>
       <g class="pb b2"><circle cx="480" cy="300" r="7" fill="#e0475b"/><g filter="url(#sh1)"><rect x="350" y="252" width="140" height="34" rx="10" fill="#fff7f8" stroke="#f2c3ca"/></g><circle cx="370" cy="269" r="9" fill="#e0475b"/><path d="M366 265l8 8M374 265l-8 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="386" y="274" font-size="12.5" font-weight="800" fill="#b3263a">誰も買わない</text></g>
-      <g class="pb b1"><circle cx="175" cy="232" r="17" fill="#2f5bea" stroke="#fff" stroke-width="4"/><g transform="translate(166 223)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="3"/><circle cx="13" cy="6" r="2.5"/><path d="M1 16c0-3 2.5-5 5-5s5 2 5 5M11 16c0-2 1.5-4 3.5-4"/></g><g filter="url(#sh1)"><rect x="123" y="168" width="104" height="28" rx="8" fill="#fff" stroke="#b9cbff"/></g><text x="175" y="187" font-size="12" font-weight="800" fill="#2346bf" text-anchor="middle">アンケート調査</text></g>
+      <g class="pb b1"><circle cx="175" cy="232" r="17" fill="#2f5bea" stroke="#fff" stroke-width="4"/><g transform="translate(166 223)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="3"/><circle cx="13" cy="6" r="2.5"/><path d="M1 16c0-3 2.5-5 5-5s5 2 5 5M11 16c0-2 1.5-4 3.5-4"/></g><g filter="url(#sh1)"><rect x="123" y="168" width="104" height="28" rx="8" fill="#fff" stroke="#b9cbff"/></g><text x="175" y="187" font-size="12" font-weight="800" fill="#2346bf" text-anchor="middle">学生インタビュー</text></g>
       <g class="pb b3"><circle cx="480" cy="96" r="7" fill="#2f5bea"/><g filter="url(#sh1)"><rect x="300" y="44" width="190" height="34" rx="10" fill="#f4f7ff" stroke="#b9cbff"/></g><circle cx="320" cy="61" r="9" fill="#1a9b5c"/><path d="M315.5 61l3 3 6-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="336" y="66" font-size="12.5" font-weight="800" fill="#2346bf">刺さる形に修正して開発</text></g>
     </svg>
   </div>
@@ -838,7 +913,7 @@ body.lock .float{display:none}
         <rect x="28" y="104" width="484" height="22" rx="6" fill="#f6f7fa"/><rect class="cb" x="28" y="104" width="470" height="22" rx="6" fill="#e0475b" style="--d:.1s"/><text class="cl" x="40" y="120" font-size="12" font-weight="800" fill="#fff" style="--d:.9s">数か月</text>
         <rect x="28" y="132" width="484" height="22" rx="6" fill="#f6f7fa"/><rect class="cb" x="28" y="132" width="70" height="22" rx="6" fill="#2f5bea" style="--d:.3s"/><text class="cl" x="108" y="148" font-size="12" font-weight="800" fill="#2f5bea" style="--d:1s">1〜2週間</text>
         <rect x="28" y="224" width="484" height="22" rx="6" fill="#f6f7fa"/><rect class="cb" x="28" y="224" width="470" height="22" rx="6" fill="#e0475b" style="--d:.5s"/><text class="cl" x="40" y="240" font-size="12" font-weight="800" fill="#fff" style="--d:1.2s">開発費・広告費が丸ごと</text>
-        <rect x="28" y="252" width="484" height="22" rx="6" fill="#f6f7fa"/><rect class="cb" x="28" y="252" width="44" height="22" rx="6" fill="#2f5bea" style="--d:.7s"/><text class="cl" x="82" y="268" font-size="12" font-weight="800" fill="#2f5bea" style="--d:1.3s">12,000円〜</text>
+        <rect x="28" y="252" width="484" height="22" rx="6" fill="#f6f7fa"/><rect class="cb" x="28" y="252" width="44" height="22" rx="6" fill="#2f5bea" style="--d:.7s"/><text class="cl" x="82" y="268" font-size="12" font-weight="800" fill="#2f5bea" style="--d:1.3s">30,000円〜（10件）</text>
       </g>
       <g class="cl" style="--d:1.5s">
         <g filter="url(#sh2)"><rect x="28" y="332" width="234" height="32" rx="9" fill="#fff7f8" stroke="#f2c3ca"/></g><text x="145" y="353" font-size="12.5" font-weight="800" fill="#b3263a" text-anchor="middle">一からやり直し</text>
@@ -863,7 +938,7 @@ body.lock .float{display:none}
 <path d="M-8 -7 L8 0 L-8 7Z" fill="#2f5bea" transform="translate(89.1 107.5) rotate(300)"/>
 <rect x="134" y="145" width="92" height="30" rx="15" fill="#ffb020"/><text x="180" y="165" font-size="14" font-weight="800" text-anchor="middle" fill="#2b1d00">すべて代行</text>
 <g><circle class="cyc-pulse p0" cx="180.0" cy="55.0" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="180.0" cy="55.0" r="42" fill="#2f5bea"/><text x="180.0" y="53.0" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">作る</text><text x="180.0" y="72.0" font-size="10.5" text-anchor="middle" fill="#dfe6ff">仮説を整理</text></g>
-<g><circle class="cyc-pulse p1" cx="270.9" cy="212.5" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="270.9" cy="212.5" r="42" fill="#2f5bea"/><text x="270.9" y="210.5" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">測る</text><text x="270.9" y="229.5" font-size="10.5" text-anchor="middle" fill="#dfe6ff">アンケート</text></g>
+<g><circle class="cyc-pulse p1" cx="270.9" cy="212.5" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="270.9" cy="212.5" r="42" fill="#2f5bea"/><text x="270.9" y="210.5" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">測る</text><text x="270.9" y="229.5" font-size="10.5" text-anchor="middle" fill="#dfe6ff">インタビュー</text></g>
 <g><circle class="cyc-pulse p2" cx="89.1" cy="212.5" r="42" fill="none" stroke="#2f5bea" stroke-width="3"/><circle cx="89.1" cy="212.5" r="42" fill="#2f5bea"/><text x="89.1" y="210.5" font-size="20" font-weight="800" text-anchor="middle" fill="#fff">学ぶ</text><text x="89.1" y="229.5" font-size="10.5" text-anchor="middle" fill="#dfe6ff">次の一手</text></g>
 </svg>
   </div>
@@ -908,7 +983,7 @@ body.lock .float{display:none}
   <div class="wrap split">
     <div>
       <div class="chap"><span>05</span>納品物</div>
-      <h2 class="big">アンケートの数字に、<br>「なぜ」をプラス。</h2>
+      <h2 class="big">学生の本音を、<br>1対1で15分。</h2>
       <p class="more-link left"><a href="#/quality" data-modal="deliv">納品物の見本を見る →</a></p>
     </div>
     <svg class="delfig fig" viewBox="0 0 540 400" role="img" aria-label="納品物：アンケート回答リストと、生の声のまとめ">
@@ -918,7 +993,7 @@ body.lock .float{display:none}
       <g class="dc d1"><g filter="url(#sh5)"><rect x="34" y="50" width="226" height="300" rx="14" fill="#fff"/></g>
         <rect x="34" y="50" width="226" height="44" rx="14" fill="#eef2ff"/><rect x="34" y="80" width="226" height="14" fill="#eef2ff"/>
         <g transform="translate(52 62)" fill="none" stroke="#2f5bea" stroke-width="2"><rect width="20" height="18" rx="3"/><path d="M0 6h20M0 12h20M7 0v18"/></g>
-        <text x="80" y="77" font-size="12" font-weight="800" fill="#141a26">アンケート回答リスト</text><rect x="206" y="64" width="44" height="18" rx="9" fill="#2f5bea"/><text x="228" y="77" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">メイン</text>
+        <text x="80" y="77" font-size="12" font-weight="800" fill="#141a26">回答一覧の表</text><rect x="196" y="64" width="54" height="18" rx="9" fill="#ffb020"/><text x="223" y="77" font-size="10" font-weight="800" fill="#2b1d00" text-anchor="middle">＋プラス</text>
         <g font-size="11" fill="#596275"><text x="52" y="122">No</text><text x="86" y="122">使いたい？</text><text x="180" y="122">いくら？</text></g>
         <path d="M52 132H242" stroke="#e3e6ec"/>
         <g class="rw r1"><text x="56" y="156" font-size="11" fill="#596275">1</text><rect x="86" y="146" width="62" height="12" rx="6" fill="#2f5bea"/><text x="180" y="156" font-size="11" fill="#141a26">500円</text></g>
@@ -935,12 +1010,12 @@ body.lock .float{display:none}
       <g class="dc d2"><g filter="url(#sh5)"><rect x="280" y="50" width="226" height="300" rx="14" fill="#fff"/></g>
         <rect x="280" y="50" width="226" height="44" rx="14" fill="#fff8e6"/><rect x="280" y="80" width="226" height="14" fill="#fff8e6"/>
         <g transform="translate(298 62)" fill="none" stroke="#c98a00" stroke-width="2" stroke-linejoin="round"><path d="M0 0h20v13H7l-7 5z"/></g>
-        <text x="328" y="77" font-size="13" font-weight="800" fill="#141a26">生の声のまとめ</text><rect x="438" y="64" width="50" height="18" rx="9" fill="#ffb020"/><text x="463" y="77" font-size="10" font-weight="800" fill="#2b1d00" text-anchor="middle">＋プラス</text>
+        <text x="328" y="77" font-size="13" font-weight="800" fill="#141a26">生の声レポート</text><rect x="444" y="64" width="44" height="18" rx="9" fill="#2f5bea"/><text x="466" y="77" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">メイン</text>
         <g class="bq q1"><rect x="298" y="114" width="186" height="40" rx="10" fill="#eef2ff"/><text x="310" y="139" font-size="11.5" fill="#141a26">友達が使ってるかで決める</text></g>
         <g class="bq q2"><rect x="298" y="164" width="186" height="40" rx="10" fill="#fff8e6"/><text x="310" y="189" font-size="11.5" fill="#141a26">週1なら使いたいかも</text></g>
         <g class="bq q3"><rect x="298" y="214" width="186" height="40" rx="10" fill="#e9f8f0"/><text x="310" y="239" font-size="11.5" fill="#141a26">学割ならすぐ試したい</text></g>
         <path d="M298 274H488" stroke="#e3e6ec"/>
-        <text x="298" y="300" font-size="11.5" font-weight="700" fill="#596275">文書でお渡し・最低5人分</text>
+        <text x="298" y="300" font-size="11.5" font-weight="700" fill="#596275">全員分を文書でお渡し</text>
         <rect x="298" y="312" width="80" height="8" rx="4" fill="#e3e6ec"/><rect x="384" y="312" width="60" height="8" rx="4" fill="#e3e6ec"/>
       </g>
     </svg>
@@ -962,7 +1037,7 @@ body.lock .float{display:none}
       <circle cx="470" cy="40" r="120" fill="#1d2c5e" opacity=".7"/>
       <rect x="40" y="34" width="70" height="22" rx="11" fill="#ffb020"/><text x="75" y="49" font-size="11" font-weight="800" fill="#2b1d00" text-anchor="middle">回答者</text>
       <text x="40" y="92" font-size="21" font-weight="800" fill="#fff">同志社大学など</text>
-      <text x="40" y="122" font-size="21" font-weight="800" fill="#fff">京都の大学生が回答。</text>
+      <text x="40" y="122" font-size="21" font-weight="800" fill="#fff">京都の大学生に、1対1で。</text>
       <g class="stu">
         <g class="s1"><circle cx="366" cy="128" r="18" fill="#ffd9a8"/><rect x="346" y="150" width="40" height="44" rx="15" fill="#2f5bea"/></g>
         <g class="s2"><circle cx="414" cy="118" r="20" fill="#f3c9a0"/><rect x="392" y="142" width="44" height="52" rx="16" fill="#9fb3f5"/></g>
@@ -970,7 +1045,7 @@ body.lock .float{display:none}
         <g class="ok"><circle cx="490" cy="104" r="12" fill="#1a9b5c"/><path d="M484.5 104l3.5 3.5 7-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
       </g>
       <path d="M40 202H500" stroke="rgba(255,255,255,.12)"/>
-      <g class="tc" style="--d:0.5s"><g filter="url(#sh6)"><rect x="40" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="70" cy="257" r="17" fill="#eef2ff"/><path transform="translate(60 247) scale(.84)" d="M12 7.5a3.5 3.5 0 1 1 0 .01M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="262" font-size="12.5" font-weight="800" fill="#141a26">本人が配布・回収</text></g><g class="tc" style="--d:0.62s"><g filter="url(#sh6)"><rect x="200" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="230" cy="257" r="17" fill="#eef2ff"/><path transform="translate(220 247) scale(.84)" d="M4 12l5 5L20 6" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="256" y="262" font-size="12.5" font-weight="800" fill="#141a26">水増しゼロ</text></g><g class="tc" style="--d:0.74s"><g filter="url(#sh6)"><rect x="360" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="390" cy="257" r="17" fill="#eef2ff"/><path transform="translate(380 247) scale(.84)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M9 9l3 4 3-4M12 13v5M9 14h6" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="416" y="262" font-size="12.5" font-weight="800" fill="#141a26">謝礼を必ず</text></g><g class="tc" style="--d:0.86s"><g filter="url(#sh6)"><rect x="40" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="70" cy="333" r="17" fill="#eef2ff"/><path transform="translate(60 323) scale(.84)" d="M3 20h18M7 16V10M12 16V5M17 16v-4" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="338" font-size="12.5" font-weight="800" fill="#141a26">結果を曲げない</text></g><g class="tc" style="--d:0.98s"><g filter="url(#sh6)"><rect x="200" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="230" cy="333" r="17" fill="#eef2ff"/><path transform="translate(220 323) scale(.84)" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="256" y="338" font-size="12.5" font-weight="800" fill="#141a26">個人情報を守る</text></g><g class="tc" style="--d:1.1s"><g filter="url(#sh6)"><rect x="360" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="390" cy="333" r="17" fill="#eef2ff"/><path transform="translate(380 323) scale(.84)" d="M3 6h18v12H3zM3 10h18" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="416" y="338" font-size="12.5" font-weight="800" fill="#141a26">納得して支払い</text></g>
+      <g class="tc" style="--d:0.5s"><g filter="url(#sh6)"><rect x="40" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="70" cy="257" r="17" fill="#eef2ff"/><path transform="translate(60 247) scale(.84)" d="M12 7.5a3.5 3.5 0 1 1 0 .01M5 21v-1.5A5.5 5.5 0 0 1 10.5 14h3a5.5 5.5 0 0 1 5.5 5.5V21" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="262" font-size="12.5" font-weight="800" fill="#141a26">本人が1対1で聞く</text></g><g class="tc" style="--d:0.62s"><g filter="url(#sh6)"><rect x="200" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="230" cy="257" r="17" fill="#eef2ff"/><path transform="translate(220 247) scale(.84)" d="M4 12l5 5L20 6" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="256" y="262" font-size="12.5" font-weight="800" fill="#141a26">秘密を守る</text></g><g class="tc" style="--d:0.74s"><g filter="url(#sh6)"><rect x="360" y="226" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="390" cy="257" r="17" fill="#eef2ff"/><path transform="translate(380 247) scale(.84)" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M9 9l3 4 3-4M12 13v5M9 14h6" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="416" y="262" font-size="12.5" font-weight="800" fill="#141a26">謝礼を必ず</text></g><g class="tc" style="--d:0.86s"><g filter="url(#sh6)"><rect x="40" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="70" cy="333" r="17" fill="#eef2ff"/><path transform="translate(60 323) scale(.84)" d="M3 20h18M7 16V10M12 16V5M17 16v-4" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="96" y="338" font-size="12.5" font-weight="800" fill="#141a26">結果を曲げない</text></g><g class="tc" style="--d:0.98s"><g filter="url(#sh6)"><rect x="200" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="230" cy="333" r="17" fill="#eef2ff"/><path transform="translate(220 323) scale(.84)" d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="256" y="338" font-size="12.5" font-weight="800" fill="#141a26">個人情報を守る</text></g><g class="tc" style="--d:1.1s"><g filter="url(#sh6)"><rect x="360" y="302" width="148" height="62" rx="12" fill="#fff"/></g><circle cx="390" cy="333" r="17" fill="#eef2ff"/><path transform="translate(380 323) scale(.84)" d="M3 6h18v12H3zM3 10h18" fill="none" stroke="#2f5bea" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="416" y="338" font-size="12.5" font-weight="800" fill="#141a26">納得して支払い</text></g>
     </svg>
   </div>
   <div class="bridge rv"><p>まずは、小さく試してみませんか。</p><i></i></div>
@@ -981,24 +1056,25 @@ body.lock .float{display:none}
   <div class="wrap">
     <div class="chap"><span>07</span>はじめ方</div>
     <h2>はじめての方は、お試しプランから。</h2>
-    <div class="trial">
-      <div class="trial-l">
-        <span class="trial-tag">はじめての方に</span>
-        <h3>らくらくお試しプラン</h3>
-        <ul>
-          <li><b>大学生20人</b>のアンケート（回答3分まで）</li>
-          <li><b>アンケートのフォーム作成</b>込み</li>
-          <li><b>生の声 5人分を保証</b></li>
-          <li>回答リスト＋生の声のまとめを納品</li>
-        </ul>
+    <div class="plans3">
+      <div class="p3 rv">
+        <span class="p3-tag">はじめての方に</span>
+        <h3>お試しプラン</h3>
+        <div class="p3-price">30,000<small>円</small></div>
+        <div class="p3-sub">大学生10人 × 15分インタビュー</div>
+        <ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>質問の設計</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>LP・Figmaの操作テスト</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>生の声レポート＋回答一覧</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>最短1週間で納品</li></ul>
+        <a class="btn" href="#/contact" data-plan="お試し">このプランで相談する</a>
       </div>
-      <div class="trial-r">
-        <div class="trial-was">通常 22,600円相当</div>
-        <div class="trial-price">20,000<small>円</small></div>
-        <a class="btn" href="#/contact" data-plan="らくらくお試しプラン（20,000円）">このプランで相談する</a>
+      <div class="p3 main rv">
+        <span class="p3-tag blue">おすすめ</span>
+        <h3>標準プラン</h3>
+        <div class="p3-price">60,000<small>円</small></div>
+        <div class="p3-sub">大学生20人 × 15分インタビュー</div>
+        <ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>質問の設計</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>LP・Figmaの操作テスト</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>生の声レポート＋回答一覧</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>最短2週間で納品</li></ul>
+        <a class="btn blue" href="#/contact" data-plan="標準">このプランで相談する</a>
       </div>
     </div>
-
+    <p class="note" style="text-align:center">21人以上は「人数 × 3,000円」でお受けします。</p>
     <p class="more-link"><a href="#/price" data-modal="calc">金額と納期を見積もる →</a></p>
   </div>
 </section>
@@ -1011,15 +1087,19 @@ body.lock .float{display:none}
     <div class="grid3">
       <div class="card rv">
         <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="70" y="40" width="150" height="90" rx="8" fill="#141a26"/><rect x="78" y="48" width="134" height="72" rx="4" fill="#fff"/><rect x="88" y="60" width="60" height="8" rx="4" fill="#2f5bea"/><rect x="88" y="76" width="100" height="6" rx="3" fill="#d3dbf5"/><rect x="88" y="88" width="80" height="6" rx="3" fill="#d3dbf5"/><path d="M60 130h170" stroke="#141a26" stroke-width="6" stroke-linecap="round"/><circle cx="252" cy="62" r="18" fill="#ffd9a8"/><rect x="234" y="84" width="36" height="46" rx="14" fill="#ffb020"/><g transform="translate(240 18)" fill="none" stroke="#ffb020" stroke-width="2.4" stroke-linecap="round"><path d="M12 4a7 7 0 0 0-4 12.7V20h8v-3.3A7 7 0 0 0 12 4z" fill="#fff8e6"/><path d="M9.5 23h5"/></g></svg>
-        <div class="body"><h3>これから起業する方</h3><p>作る前に、需要を確かめたい</p></div>
+        <div class="body"><h3>学生向けサービスの起業家</h3><p>作る前に、学生が使うか確かめたい</p></div>
       </div>
       <div class="card rv">
         <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="40" y="30" width="240" height="100" rx="10" fill="#fff"/><path d="M60 110 L110 86 L150 96 L200 60 L260 48" stroke="#2f5bea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="48" r="7" fill="#ffb020"/><rect x="60" y="42" width="70" height="8" rx="4" fill="#d3dbf5"/></svg>
-        <div class="body"><h3>起業したばかりの方</h3><p>次の一手を、若い声で決めたい</p></div>
+        <div class="body"><h3>採用・インターンの担当者</h3><p>求人ページへの学生の本音がほしい</p></div>
       </div>
       <div class="card rv">
         <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="80" y="62" width="160" height="70" fill="#fff"/><path d="M70 62 L90 34 H230 L250 62 Z" fill="#2f5bea"/><path d="M70 62h180" stroke="#fff" stroke-width="0"/><g fill="#ffb020"><path d="M70 62 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0 q15 14 30 0"/></g><rect x="140" y="90" width="40" height="42" rx="4" fill="#d3dbf5"/><rect x="96" y="82" width="30" height="24" rx="3" fill="#eef2ff"/><rect x="194" y="82" width="30" height="24" rx="3" fill="#eef2ff"/></svg>
-        <div class="body"><h3>お店・個人事業主の方</h3><p>学生向け企画の声を集めたい</p></div>
+        <div class="body"><h3>大学周辺のお店</h3><p>学生が通いたくなる理由を知りたい</p></div>
+      </div>
+      <div class="card rv">
+        <svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#eef2ff"/><rect x="40" y="30" width="240" height="100" rx="10" fill="#fff"/><path d="M60 110 L110 86 L150 96 L200 60 L260 48" stroke="#2f5bea" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="260" cy="48" r="7" fill="#ffb020"/><rect x="60" y="42" width="70" height="8" rx="4" fill="#d3dbf5"/></svg>
+        <div class="body"><h3>新規事業の担当者</h3><p>稟議の前に、若者の一次データがほしい</p></div>
       </div>
     
   </div>
@@ -1031,7 +1111,7 @@ body.lock .float{display:none}
     <h2>その仮説、<br>来週には答えが出ます。</h2>
     <p>まずは30分の無料Zoomで、確かめたいことを一緒に整理しましょう。</p>
     <a class="btn" href="#/contact">無料で相談する</a>
-    <div class="final-sub"><span>✓ 相談無料</span><span>✓ 音声でも相談OK</span><span>✓ 仮払いで安心</span></div>
+    <div class="final-sub"><span>✓ 相談無料</span><span>✓ 音声でも相談OK</span><span>✓ 秘密保持あり</span></div>
   </div>
 </section>
 </main>
@@ -1056,8 +1136,8 @@ body.lock .float{display:none}
       <div class="tl-step">
         <div class="tl-dot">02</div>
         <div class="tl-body">
-          <div class="tl-label">アンケート調査</div>
-          <h3>京都駅・三条で、観光客21組にアンケート。</h3>
+          <div class="tl-label">聞き取り調査</div>
+          <h3>京都駅・三条で、観光客21組に聞き取り。</h3>
           <div class="kpis cs-kpis">
             <div class="kpi"><b><span class="cnt" data-to="21">0</span><small>組</small></b><span>回答</span></div>
             <div class="kpi"><b><span class="cnt" data-to="7">0</span><small>か国以上</small></b><span>回答者の国籍</span></div>
@@ -1134,7 +1214,7 @@ body.lock .float{display:none}
 <div class="nextnav"><div class="wrap"><a href="#/quality"><div><small>NEXT｜どうやって品質を守るのか</small><b>品質保証へ進む</b></div><span class="arr">→</span></a></div></div>
 </main>
 <main class="page" data-page="quality">
-<div class="phead"><div class="wrap"><div class="kicker">QUALITY</div><h1>品質保証</h1><p>誰が、どう聞いて、何が届くのか。</p></div></div>
+<div class="phead"><div class="wrap"><div class="kicker">QUALITY</div><h1>品質保証</h1><p>誰に、どう聞いて、何が届くのか。</p></div></div>
 <section class="case3">
   <div class="wrap">
     <div class="tl">
@@ -1142,18 +1222,19 @@ body.lock .float{display:none}
       <div class="tl-step">
         <div class="tl-dot">01</div>
         <div class="tl-body">
-          <div class="tl-label">誰が答えるのか</div>
-          <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2 big">外注はしません。<b>運営者の私が</b>、条件に合う学生にアンケートを届けます。</div></div>
+          <div class="tl-label">誰に聞くのか</div>
+          <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2 big">外注はしません。<b>運営者の私が</b>、条件に合う学生に1対1で話を聞きます。</div></div>
           <div class="quality">
       <div>
         <span class="tag">QUALITY</span>
         <h3>回答者は、同志社大学など<br>京都の大学生に特化。</h3>
-        <p>条件に合う学生を選んで届けるから、<br>一つひとつの回答に理由があります。</p>
+        <p>条件に合う学生を選んで直接聞くから、<br>一つひとつの回答に理由があります。</p>
       </div>
       <ul>
         <li><b>✓</b> 学年・学部・留学生など、聞きたい条件で選べる</li>
-        <li><b>✓</b> ポイント目当ての流し読み回答が入らない</li>
+        <li><b>✓</b> 1対1なので、流し読みの回答が入らない</li>
         <li><b>✓</b> 若い世代の、買う・買わないの本音が分かる</li>
+        <li class="qnote">※大学の公式サービスではありません</li>
       </ul>
     </div>
         </div>
@@ -1162,18 +1243,19 @@ body.lock .float{display:none}
       <div class="tl-step">
         <div class="tl-dot">02</div>
         <div class="tl-body">
-          <div class="tl-label">どう集めるのか</div>
-          <h3>メインはアンケート。さらに「なぜ？」も拾う。</h3>
+          <div class="tl-label">どう聞くのか</div>
+          <h3>1対1で15分。「なぜ？」まで聞く。</h3>
           <div class="chat">
-            <div class="qstep rv"><span>アンケート</span>スマホで3分以内に回答</div>
-            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">このサービス、使いたいと思いますか？</div></div>
-            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">うーん、たぶん使わないかな。</div></div>
-            <div class="qstep rv"><span>＋生の声</span>一部の回答者に、理由も聞く</div>
-            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">なぜですか？ 何があれば使いますか？</div></div>
-            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">友達が使ってたら使うかも。あと学割があれば。</div></div>
+            <div class="qstep rv"><span>操作してもらう</span>LPやFigmaを、実際に触ってもらう</div>
+            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">この画面、最初にどこで迷いましたか？</div></div>
+            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">登録ボタンがどこか、分からなかったです。</div></div>
+            <div class="qstep rv"><span>深掘り</span>偏りを防ぐ聞き方で、理由と課金ラインを聞く</div>
+            <div class="msg me rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#0f1b3d"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">最後にアプリにお金を払ったのは？ いくらなら高いと感じますか？</div></div>
+            <div class="msg r rv"><svg viewBox="0 0 40 40" class="av"><circle cx="20" cy="20" r="20" fill="#9fb3f5"/><circle cx="20" cy="15" r="7" fill="#fff"/><path d="M8 33c1.5-6 6-9 12-9s10.5 3 12 9" fill="#fff"/></svg><div class="bub2">先月、月480円のアプリ。500円を超えたら払わないかな。</div></div>
             <div class="qstep rv rec"><span>録音</span>同意を得て録音し、文書にまとめる</div>
           </div>
           <p class="tl-note">※会話はイメージです</p>
+          <div class="nda rv"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg><div><b>秘密保持</b>未公開のLP・企画を見せる学生とは、事前に秘密保持の同意を交わします。</div></div>
         </div>
       </div>
 
@@ -1181,10 +1263,23 @@ body.lock .float{display:none}
         <div class="tl-dot">03</div>
         <div class="tl-body">
           <div class="tl-label">何が届くのか</div>
-          <h3>アンケートの数字に、「なぜ」をプラス。</h3>
+          <h3>学生の本音を、レポートで。</h3>
           <div class="deliv2">
       <div class="dv anim">
-        <div class="dv-no"><span class="tagm">メイン</span>納品物 1</div><h4>アンケート回答リスト</h4><p>全回答を集計表で。設問ごとの割合もひと目で。</p>
+        <div class="dv-no"><span class="tagm">メイン</span>納品物 1</div><h4>生の声レポート</h4><p>全員分の理由・本音・課金ラインを、<b>文書で</b>お渡しします。</p>
+        <svg class="dv-art" viewBox="0 0 360 170">
+          <g transform="translate(14 46)">
+            <circle cx="34" cy="34" r="34" fill="#eef2ff"/>
+            <rect x="26" y="14" width="16" height="28" rx="8" fill="#2f5bea"/><path d="M18 34a16 16 0 0 0 32 0" stroke="#2f5bea" stroke-width="3" fill="none"/><path d="M34 50v8" stroke="#2f5bea" stroke-width="3"/>
+            <g class="wave"><rect x="80" y="26" width="5" height="16" rx="2.5" fill="#2f5bea"/><rect x="90" y="18" width="5" height="32" rx="2.5" fill="#2f5bea"/><rect x="100" y="24" width="5" height="20" rx="2.5" fill="#2f5bea"/><rect x="110" y="14" width="5" height="40" rx="2.5" fill="#2f5bea"/><rect x="120" y="22" width="5" height="24" rx="2.5" fill="#2f5bea"/></g>
+          </g>
+          <g class="bub b1"><rect x="160" y="14" width="190" height="40" rx="14" fill="#eef2ff"/><text x="174" y="38" font-size="11.5" fill="#141a26">友達が使ってるかで決める</text></g>
+          <g class="bub b2"><rect x="176" y="64" width="174" height="40" rx="14" fill="#fff8e6"/><text x="190" y="88" font-size="11.5" fill="#141a26">週1なら使いたいかも</text></g>
+          <g class="bub b3"><rect x="160" y="114" width="190" height="40" rx="14" fill="#e9f8f0"/><text x="174" y="138" font-size="11.5" fill="#141a26">学割ならすぐ試したい</text></g>
+        </svg>
+      </div>
+      <div class="dv anim">
+        <div class="dv-no"><span class="tagp">＋プラス</span>納品物 2</div><h4>回答一覧の表</h4><p>全員の回答を一覧表で。傾向がひと目で分かります。</p>
         <svg class="dv-art" viewBox="0 0 360 170">
           <rect x="10" y="10" width="200" height="150" rx="10" fill="#fff" stroke="#d3dbf5"/>
           <rect x="10" y="10" width="200" height="28" rx="10" fill="#eef2ff"/><rect x="10" y="28" width="200" height="10" fill="#eef2ff"/>
@@ -1203,19 +1298,6 @@ body.lock .float{display:none}
           </g>
         </svg>
       </div>
-      <div class="dv anim">
-        <div class="dv-no"><span class="tagp">＋プラス</span>納品物 2</div><h4>アンケートでは拾えない「生の声」</h4><p>理由・本音を<b>文書で</b>お渡し。<b>最低5人分を保証</b>（50人以上は人数÷10人分）。</p>
-        <svg class="dv-art" viewBox="0 0 360 170">
-          <g transform="translate(14 46)">
-            <circle cx="34" cy="34" r="34" fill="#eef2ff"/>
-            <rect x="26" y="14" width="16" height="28" rx="8" fill="#2f5bea"/><path d="M18 34a16 16 0 0 0 32 0" stroke="#2f5bea" stroke-width="3" fill="none"/><path d="M34 50v8" stroke="#2f5bea" stroke-width="3"/>
-            <g class="wave"><rect x="80" y="26" width="5" height="16" rx="2.5" fill="#2f5bea"/><rect x="90" y="18" width="5" height="32" rx="2.5" fill="#2f5bea"/><rect x="100" y="24" width="5" height="20" rx="2.5" fill="#2f5bea"/><rect x="110" y="14" width="5" height="40" rx="2.5" fill="#2f5bea"/><rect x="120" y="22" width="5" height="24" rx="2.5" fill="#2f5bea"/></g>
-          </g>
-          <g class="bub b1"><rect x="160" y="14" width="190" height="40" rx="14" fill="#eef2ff"/><text x="174" y="38" font-size="11.5" fill="#141a26">友達が使ってるかで決める</text></g>
-          <g class="bub b2"><rect x="176" y="64" width="174" height="40" rx="14" fill="#fff8e6"/><text x="190" y="88" font-size="11.5" fill="#141a26">週1なら使いたいかも</text></g>
-          <g class="bub b3"><rect x="160" y="114" width="190" height="40" rx="14" fill="#e9f8f0"/><text x="174" y="138" font-size="11.5" fill="#141a26">学割ならすぐ試したい</text></g>
-        </svg>
-      </div>
     </div>
         </div>
       </div>
@@ -1229,10 +1311,10 @@ body.lock .float{display:none}
       <div class="pr2"><div class="pr2-art"><svg viewBox="0 0 200 120"><circle cx="62" cy="52" r="16" fill="#ffd9a8"/><rect x="44" y="72" width="36" height="40" rx="14" fill="#2f5bea"/>
 <circle cx="140" cy="56" r="14" fill="#f3c9a0"/><rect x="124" y="74" width="32" height="38" rx="13" fill="#9fb3f5"/>
 <g class="a-pop d1"><rect x="78" y="14" width="44" height="22" rx="11" fill="#eef2ff"/><circle cx="91" cy="25" r="2.5" fill="#2f5bea"/><circle cx="100" cy="25" r="2.5" fill="#2f5bea"/><circle cx="109" cy="25" r="2.5" fill="#2f5bea"/></g>
-<g class="a-pop d2"><rect x="150" y="18" width="40" height="20" rx="10" fill="#fff8e6"/><path d="M162 28l4 4 8-8" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div><div class="pr2-no">01</div><h4>本人が配布・回収</h4><p>外注・丸投げはしません</p></div>
+<g class="a-pop d2"><rect x="150" y="18" width="40" height="20" rx="10" fill="#fff8e6"/><path d="M162 28l4 4 8-8" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg></div><div class="pr2-no">01</div><h4>本人が1対1で聞く</h4><p>外注・丸投げはしません</p></div>
       <div class="pr2"><div class="pr2-art"><svg viewBox="0 0 200 120"><rect x="70" y="20" width="60" height="80" rx="8" fill="#fff" stroke="#d3dbf5" stroke-width="2"/><rect x="80" y="34" width="40" height="6" rx="3" fill="#d3dbf5"/><rect x="80" y="48" width="30" height="6" rx="3" fill="#d3dbf5"/><circle cx="100" cy="76" r="12" fill="#1a9b5c"/><path d="M94 76l4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
 <g class="a-slide d1"><rect x="138" y="28" width="44" height="60" rx="7" fill="#fff" stroke="#f2c3ca" stroke-width="2" stroke-dasharray="4 3"/><path class="a-draw d2" d="M146 44l28 28M174 44l-28 28" stroke="#e0475b" stroke-width="4" stroke-linecap="round" fill="none"/></g>
-<g class="a-slide2 d1"><rect x="18" y="28" width="44" height="60" rx="7" fill="#fff" stroke="#f2c3ca" stroke-width="2" stroke-dasharray="4 3"/><path class="a-draw d3" d="M26 44l28 28M54 44l-28 28" stroke="#e0475b" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg></div><div class="pr2-no">02</div><h4>水増し・なりすましゼロ</h4><p>一人ひとり顔を合わせて集める</p></div>
+<g class="a-slide2 d1"><rect x="18" y="28" width="44" height="60" rx="7" fill="#fff" stroke="#f2c3ca" stroke-width="2" stroke-dasharray="4 3"/><path class="a-draw d3" d="M26 44l28 28M54 44l-28 28" stroke="#e0475b" stroke-width="4" stroke-linecap="round" fill="none"/></g></svg></div><div class="pr2-no">02</div><h4>秘密を守る</h4><p>未公開の資料は秘密保持のうえで</p></div>
       <div class="pr2"><div class="pr2-art"><svg viewBox="0 0 200 120"><path d="M50 96c20 0 30-10 50-10h30c6 0 6 10 0 10h-24" stroke="#f3c9a0" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="26" y="84" width="24" height="26" rx="4" fill="#2f5bea"/>
 <g class="a-drop d1"><circle cx="112" cy="58" r="15" fill="#ffb020"/><circle cx="112" cy="58" r="10" fill="none" stroke="#fff" stroke-width="2"/><text x="112" y="63" font-size="13" font-weight="800" fill="#fff" text-anchor="middle">¥</text></g>
 <g class="a-spark d2"><path d="M140 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#ffb020"/><path d="M80 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#9fb3f5"/></g></svg></div><div class="pr2-no">03</div><h4>回答者に、謝礼を必ず</h4><p>きちんと報いて、本音を集める</p></div>
@@ -1245,7 +1327,7 @@ body.lock .float{display:none}
       <div class="pr2"><div class="pr2-art"><svg viewBox="0 0 200 120"><rect x="20" y="40" width="50" height="40" rx="8" fill="#eef2ff"/><text x="45" y="66" font-size="16" font-weight="800" fill="#2f5bea" text-anchor="middle">¥</text>
 <rect x="76" y="34" width="48" height="52" rx="8" fill="#fff" stroke="#d3dbf5" stroke-width="2"/><path d="M84 46h32" stroke="#d3dbf5" stroke-width="3"/><g class="a-pop d2"><circle cx="100" cy="66" r="11" fill="#1a9b5c"/><path d="M95 66l4 4 7-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
 <g class="a-move d3"><circle cx="45" cy="60" r="9" fill="#ffb020"/></g>
-<rect x="132" y="40" width="50" height="40" rx="8" fill="#fff8e6"/><path d="M146 60h22M162 54l6 6-6 6" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="pr2-no">06</div><h4>納得してから、お支払い</h4><p>仮払いで、確認後に確定</p></div>
+<rect x="132" y="40" width="50" height="40" rx="8" fill="#fff8e6"/><path d="M146 60h22M162 54l6 6-6 6" stroke="#ffb020" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="pr2-no">06</div><h4>支払い条件は事前に明示</h4><p>方法・時期は打ち合わせで決定</p></div>
     </div>
         </div>
       </div>
@@ -1256,98 +1338,84 @@ body.lock .float{display:none}
 <div class="nextnav"><div class="wrap"><a href="#/price"><div><small>NEXT｜いくらで、いつ届くのか</small><b>料金・納期へ進む</b></div><span class="arr">→</span></a></div></div>
 </main>
 <main class="page" data-page="price">
-<div class="phead"><div class="wrap"><div class="kicker">PRICE &amp; DELIVERY</div><h1>料金・納期</h1><p>人数と回答時間を選ぶだけで、金額と納期の目安が分かります。</p></div></div>
+<div class="phead"><div class="wrap"><div class="kicker">PRICE &amp; DELIVERY</div><h1>料金・納期</h1><p>1人3,000円。人数を選ぶだけで、金額と納期が分かります。</p></div></div>
 <!-- PRICE -->
 <section id="price">
   <div class="wrap">
-    
-    <div class="trial">
-      <div class="trial-l">
-        <span class="trial-tag">はじめての方に</span>
-        <h3>らくらくお試しプラン</h3>
-        <ul>
-          <li><b>大学生20人</b>のアンケート（回答3分まで）</li>
-          <li><b>アンケートのフォーム作成</b>込み</li>
-          <li><b>生の声 5人分を保証</b></li>
-          <li>回答リスト＋生の声のまとめを納品</li>
-        </ul>
+    <div class="plans3">
+      <div class="p3 rv">
+        <span class="p3-tag">はじめての方に</span>
+        <h3>お試しプラン</h3>
+        <div class="p3-price">30,000<small>円</small></div>
+        <div class="p3-sub">大学生10人 × 15分インタビュー</div>
+        <ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>質問の設計</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>LP・Figmaの操作テスト</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>生の声レポート＋回答一覧</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>最短1週間で納品</li></ul>
+        <a class="btn" href="#/contact" data-plan="お試し">このプランで相談する</a>
       </div>
-      <div class="trial-r">
-        <div class="trial-was">通常 22,600円相当</div>
-        <div class="trial-price">20,000<small>円</small></div>
-        <a class="btn" href="#/contact" data-plan="らくらくお試しプラン（20,000円）">このプランで相談する</a>
+      <div class="p3 main rv">
+        <span class="p3-tag blue">おすすめ</span>
+        <h3>標準プラン</h3>
+        <div class="p3-price">60,000<small>円</small></div>
+        <div class="p3-sub">大学生20人 × 15分インタビュー</div>
+        <ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>質問の設計</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>LP・Figmaの操作テスト</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>生の声レポート＋回答一覧</li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>最短2週間で納品</li></ul>
+        <a class="btn blue" href="#/contact" data-plan="標準">このプランで相談する</a>
       </div>
     </div>
-    <h3 class="custom-h">人数・時間を自由に決める</h3>
-    <div class="formula">
-      <div class="fx"><span class="fx-l">お見積り</span><b>人数</b><i>×</i><b>回答時間</b></div>
-      <p>問題数ではなく、回答時間で決まります。</p>
-    </div>
+    <p class="note" style="text-align:center">21人以上は「人数 × 3,000円」でお受けします。</p>
 
+    <h3 class="custom-h">人数を自由に決める</h3>
+    <div class="formula">
+      <div class="fx"><span class="fx-l">お見積り</span><b>人数</b><i>×</i><b>3,000円</b></div>
+      <p>1人15分のインタビュー。学生集め・謝礼・レポートまで、すべて込みです。</p>
+    </div>
     <div class="calc">
       <label for="n">何人に聞きたいですか？</label>
       <div class="calc-row">
-        <input type="range" id="n" min="10" max="150" step="5" value="50">
-        <output id="nOut">50人</output>
+        <input type="range" id="n" min="10" max="60" step="1" value="10">
+        <output id="nOut">10人</output>
       </div>
-      <label style="display:block;margin-top:16px">1人あたりのアンケート回答時間</label>
-      <div class="tsel" id="tsel">
-        <button type="button" data-k="470">1分</button>
-        <button type="button" data-k="500">2分</button>
-        <button type="button" data-k="530" class="on">3分</button>
-        <button type="button" data-k="570">4分</button>
-        <button type="button" data-k="600">5分</button>
-        <button type="button" data-k="0">6分以上<small>要相談</small></button>
+      <label style="display:block;margin-top:16px">オプション</label>
+      <div class="tsel two" id="osel">
+        <button type="button" data-o="0" class="on">インタビューのみ</button>
+        <button type="button" data-o="1">＋アンケート調査<small>お見積り</small></button>
       </div>
-      <label style="display:block;margin-top:16px">アンケートのフォーム</label>
-      <div class="tsel two" id="fsel">
-        <button type="button" data-f="0" class="on">ご自身で用意<small>＋0円</small></button>
-        <button type="button" data-f="5000">こちらで作成<small>＋5,000円</small></button>
-      </div>
-      <label style="display:block;margin-top:16px">納期</label>
-      <div class="tsel two" id="rsel">
-        <button type="button" data-r="0" class="on">通常<small>＋0円</small></button>
-        <button type="button" data-r="5000">お急ぎ（3日以内）<small>＋5,000円・50人以下</small></button>
-      </div>
-      <div class="calc-voice">納期の目安：<b id="dueT">1週間以内</b>　生の声の保証：<b id="voiceN">5人</b><span>（最低5人、50人以上は人数÷10・切り上げ）</span></div>
-      <div class="calc-total"><span id="calcExp">50人・回答3分 =</span><b id="calcSum">33,500円</b></div>
+      <div class="calc-voice">納期の目安：<b id="dueT">最短1週間</b></div>
+      <div class="calc-total"><span id="calcExp">10人 × 3,000円 =</span><b id="calcSum">30,000円</b></div>
     </div>
 
     <h3 class="custom-h">納期</h3>
     <div class="due">
-      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><small>〜50人</small><b>1週間以内</b></div>
-      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></div><small>51〜100人</small><b>2週間以内</b></div>
-      <div class="due-c rush rv"><span class="due-tag">＋5,000円</span><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><small>お急ぎプラン</small><b>3日以内</b><em class="due-lim">50人以下のみ</em></div>
+      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><small>〜10人</small><b>最短1週間</b></div>
+      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3"/></svg></div><small>11〜20人</small><b>最短2週間</b></div>
+      <div class="due-c rv"><div class="due-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><small>21人以上</small><b>ご相談</b></div>
     </div>
-    <p class="note">お急ぎプランは、品質を守れる<b>50人以下のご依頼のみ</b>受け付けています。回答者の条件・回答数・生の声の保証は変わりません。101人以上の納期はご相談ください。</p>
+    <p class="note">学生の予定に合わせて1人ずつ聞くため、品質を守れる日数で受けています。</p>
 
     <div class="ptables">
       <div class="pt">
-        <h4>料金のめやす（回答3分の場合）</h4>
+        <h4>料金のめやす</h4>
         <table>
-          <tr><td>10人</td><td>12,300円</td></tr>
-          <tr><td>20人</td><td>17,600円</td></tr>
-          <tr><td>50人</td><td>33,500円</td></tr>
-          <tr><td>100人</td><td>60,000円</td></tr>
+          <tr><td>10人（お試し）</td><td>30,000円</td></tr>
+          <tr><td>20人（標準）</td><td>60,000円</td></tr>
+          <tr><td>30人</td><td>90,000円</td></tr>
         </table>
-        <p class="note">生の声は最低5人分を保証。50人以上は「人数÷10（切り上げ）」人分を保証します。</p>
         <h4 style="margin-top:18px">オプション</h4>
-        <table><tr><td>フォームをこちらで作成</td><td>＋5,000円</td></tr><tr><td>お急ぎ（3日以内・50人以下）</td><td>＋5,000円</td></tr></table>
+        <table><tr><td>アンケート調査（多人数の傾向を見る）</td><td>お見積り</td></tr></table>
       </div>
       <div class="pt">
         <h4>料金に含まれる、運営者の仕事</h4>
         <ul class="work">
           <li>打ち合わせと、確かめたいことの整理</li>
-          <li>質問の設計と確認</li>
-          <li>アンケートの配布・回収</li>
-          <li>一部の回答者への深掘り（生の声）</li>
+          <li>質問の設計</li>
+          <li>条件に合う学生集め</li>
+          <li>1対1・15分のインタビュー（LP・Figmaの操作を含む）</li>
+          <li>秘密保持の同意</li>
           <li>録音の書き起こし</li>
           <li>回答者への謝礼</li>
-          <li>回答リストと生の声のまとめ、納品</li>
+          <li>生の声レポート＋回答一覧の納品</li>
         </ul>
       </div>
     </div>
-    <p class="note">※京都・大阪近郊以外での回収は、交通費をご相談させてください。</p>
+    <p class="note">※京都・大阪近郊以外での実施は、交通費をご相談させてください。</p>
     <p style="text-align:center;margin-top:24px"><a class="btn" href="#/contact">この金額で相談する</a></p>
   </div>
 </section>
@@ -1390,33 +1458,24 @@ body.lock .float{display:none}
         </div>
       </div>
       <div class="field">
-        <label for="plan">聞きたい人数の目安</label>
-        <select id="plan" name="人数">
+        <label for="plan">プラン</label>
+        <select id="plan" name="プラン">
           <option>まだ決めていない</option>
-          <option>らくらくお試しプラン（20人・20,000円）</option>
-          <option>20人くらい（17,600円〜）</option>
-          <option>50人くらい（33,500円〜）</option>
-          <option>100人くらい（60,000円〜）</option>
-          <option>100人より多い</option>
+          <option>お試しプラン（10人・30,000円）</option>
+          <option>標準プラン（20人・60,000円）</option>
+          <option>21人以上（人数×3,000円）</option>
         </select>
       </div>
       <div class="field">
-        <label for="rush">納期</label>
-        <select id="rush" name="納期">
-          <option>通常（50人以下は1週間・100人以下は2週間以内）</option>
-          <option>お急ぎ（3日以内・＋5,000円／50人以下のみ）</option>
-        </select>
+        <label for="url">見てほしいLP・Figma・資料（URL・任意）</label>
+        <input type="url" id="url" name="資料URL" placeholder="https://">
       </div>
       <div class="field">
-        <label>アンケートの作成</label>
-        <div class="radios">
-          <label><input type="radio" name="作成" value="おまかせ" checked> こちらで作成してほしい（＋5,000円）</label>
-          <label><input type="radio" name="作成" value="自分で作成済み・作成予定"> 自分で作ったGoogleフォームを使う（追加料金なし）</label>
-        </div>
-        <div class="sharebox" id="sharebox" hidden>
-          Googleフォームの右上「︙」→「共同編集者を追加」から、<code id="shareMail">（運営者のメール）</code> を追加してください。リンクがあれば下に貼ってください。
-          <input type="url" name="フォームURL" placeholder="https://forms.gle/..." style="margin-top:10px">
-        </div>
+        <label for="opt">アンケート調査（オプション）</label>
+        <select id="opt" name="オプション">
+          <option>不要</option>
+          <option>希望する（お見積り）</option>
+        </select>
       </div>
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <button class="btn" type="submit" id="send" style="width:100%;padding:16px">確認する</button>
@@ -1439,18 +1498,76 @@ body.lock .float{display:none}
     <h2>ご依頼の流れ</h2>
     <ol class="flow">
       <li class="rv now"><div><b>フォーム送信</b><span>文字でも音声でもOK</span></div></li>
-      <li class="rv"><div><b>無料Zoom（30分）</b><span>人数を決めて見積もり</span></div></li>
-      <li class="rv"><div><small class="ifreq">ご依頼いただく場合</small><b>仮払い</b><span>代金は第三者が一時預かり</span></div></li>
-      <li class="rv"><div><b>アンケート回収</b><span>＋生の声も集める</span></div></li>
-      <li class="rv"><div><b>納品</b><span>確認後に、お支払い確定</span></div></li>
+      <li class="rv"><div><b>無料Zoom（30分）</b><span>人数・質問を決めて見積もり</span></div></li>
+      <li class="rv"><div><small class="ifreq">ご依頼いただく場合</small><b>ご契約</b><span>お支払い方法をご案内</span></div></li>
+      <li class="rv"><div><b>学生インタビュー</b><span>1対1で15分</span></div></li>
+      <li class="rv"><div><b>納品</b><span>生の声レポートをお届け</span></div></li>
     </ol>
   </div>
 </section>
 
 
 </main>
+<div id="legal" hidden>
+<div id="lg-tokusho" class="legal">
+  <table class="lg-t">
+    <tr><th>販売事業者</th><td>李 徳潤（個人事業）</td></tr>
+    <tr><th>サービス名</th><td>学生の声リサーチ</td></tr>
+    <tr><th>所在地</th><td>京都府京田辺市（詳細はご請求があれば遅滞なく開示します）</td></tr>
+    <tr><th>電話番号</th><td>ご請求があれば遅滞なく開示します</td></tr>
+    <tr><th>メールアドレス</th><td>liderun26@gmail.com</td></tr>
+    <tr><th>販売価格</th><td>お試しプラン 30,000円（10人）／標準プラン 60,000円（20人）／21人以上は 人数×3,000円（いずれも支払総額）</td></tr>
+    <tr><th>料金以外の費用</th><td>振込手数料。京都・大阪近郊以外で実施する場合の交通費（事前にお見積り）</td></tr>
+    <tr><th>お支払い方法</th><td>銀行振込（詳細は打ち合わせでご案内します）</td></tr>
+    <tr><th>お支払い時期</th><td>ご契約時にお見積書・ご請求書でお知らせします</td></tr>
+    <tr><th>提供時期</th><td>10人まで最短1週間、11〜20人は最短2週間、21人以上はご相談</td></tr>
+    <tr><th>キャンセル・返金</th><td>利用規約の「キャンセル」の定めによります</td></tr>
+  </table>
+</div>
+<div id="lg-privacy" class="legal">
+  <p>学生の声リサーチ（以下「当サービス」）は、個人情報を次のとおり取り扱います。</p>
+  <h4>1. 取得する情報</h4>
+  <p>ご依頼者：お名前、メールアドレス、電話番号、事業内容、ご相談内容。<br>インタビュー回答者：お名前・連絡先（謝礼のお渡しと日程調整のため）、大学・学年などの属性、インタビューの回答と録音。</p>
+  <h4>2. 利用目的</h4>
+  <p>ご相談への回答、お見積り・ご契約・ご連絡、インタビューの実施、レポートの作成、謝礼のお渡しのためにのみ利用します。</p>
+  <h4>3. 第三者への提供</h4>
+  <p>法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。ご依頼者にお渡しするレポートは、回答者が特定されないよう匿名化します。回答者の連絡先をご依頼者に渡すことはありません。</p>
+  <h4>4. 録音の扱い</h4>
+  <p>録音は回答者の同意を得たうえで行い、書き起こしとレポート作成にのみ使います。録音データは納品後6か月を目安に削除します。</p>
+  <h4>5. 外部サービスの利用</h4>
+  <p>相談フォームの送信にはFormSubmit（formsubmit.co）を利用しています。音声入力はお使いのブラウザの音声認識機能（Google・Appleなど）を利用します。</p>
+  <h4>6. 安全管理</h4>
+  <p>取得した情報は、漏えい・紛失がないよう適切に管理します。</p>
+  <h4>7. 開示・訂正・削除のご依頼</h4>
+  <p>ご本人からのご依頼には、本人確認のうえ速やかに対応します。窓口：liderun26@gmail.com</p>
+  <p class="lg-date">制定日：2026年12月15日</p>
+</div>
+<div id="lg-terms" class="legal">
+  <p>この利用規約は、学生の声リサーチ（運営：李 徳潤。以下「当方」）が提供するインタビュー代行サービス（以下「本サービス」）の条件を定めるものです。ご依頼者は、本規約に同意のうえご依頼ください。</p>
+  <h4>第1条　サービス内容</h4>
+  <p>当方は、ご依頼者と合意した条件の大学生に1対1でインタビューを行い、生の声レポートと回答一覧を納品します。人数・質問・納期は、打ち合わせのうえお見積書で確定します。</p>
+  <h4>第2条　料金とお支払い</h4>
+  <p>料金はお見積書のとおりとし、支払方法と期日はご請求書に記載します。</p>
+  <h4>第3条　キャンセル</h4>
+  <p>回答者への声かけを始める前のキャンセルは無料です。声かけを始めた後は、実施済みのインタビュー件数分の料金（1人3,000円）をご負担いただきます。</p>
+  <h4>第4条　納期</h4>
+  <p>回答者の都合により納期が遅れる見込みのときは、速やかにご連絡し、新しい納期をご相談します。</p>
+  <h4>第5条　秘密保持</h4>
+  <p>当方は、ご依頼者から開示された未公開の情報を、本サービスの目的以外に使わず、第三者に漏らしません。未公開の資料を回答者に見せる場合は、事前に回答者と秘密保持の同意を交わします。</p>
+  <h4>第6条　調査内容のお断り</h4>
+  <p>回答者の個人情報（金融情報・暗証番号など）を聞き出す質問、公序良俗に反する内容、回答者に不利益を与える内容のご依頼はお断りします。</p>
+  <h4>第7条　成果物</h4>
+  <p>納品したレポートは、ご依頼者が自社の事業検討のために自由にお使いいただけます。回答者個人を特定できる形での公開はお控えください。</p>
+  <h4>第8条　責任の範囲</h4>
+  <p>レポートは回答者の意見をまとめたものであり、事業の成果を保証するものではありません。調査結果に基づく判断は、ご依頼者の責任で行ってください。当方の責任は、受け取った料金の額を上限とします。</p>
+  <h4>第9条　準拠法と管轄</h4>
+  <p>本規約は日本法に準拠し、紛争が生じた場合は京都地方裁判所を第一審の専属的合意管轄裁判所とします。</p>
+  <p class="lg-date">制定日：2026年12月15日</p>
+</div>
+</div>
 <footer>
   <div class="wrap">
+    <div class="flinks"><a href="#" data-modal="privacy">プライバシーポリシー</a><a href="#" data-modal="terms">利用規約</a><a href="#" data-modal="tokusho">特定商取引法に基づく表記</a></div>
     運営：李 徳潤（個人事業）｜京都府京田辺市　·　© 学生の声リサーチ
   </div>
 </footer>
@@ -1471,7 +1588,7 @@ body.lock .float{display:none}
 const RECEIVE_EMAIL = "liderun26@gmail.com";
 /* ================= */
 
-document.getElementById('shareMail').textContent =
+if(document.getElementById('shareMail'))document.getElementById('shareMail').textContent =
   RECEIVE_EMAIL.includes('example.com') ? '（運営者のメール）' : RECEIVE_EMAIL;
 
 // フォーム作成の選択
@@ -1562,17 +1679,14 @@ document.getElementById('cfSend').addEventListener('click', async ()=>{
 });
 // 見積もり計算
 const nIn=document.getElementById('n'),nOut=document.getElementById('nOut'),cs=document.getElementById('calcSum'),ce=document.getElementById('calcExp');
-let tk=530,fee=0,rush=0;const yen=v=>v.toLocaleString('ja-JP')+'円';const BASE=7000;
+let opt=0;const yen=v=>v.toLocaleString('ja-JP')+'円';
 function calc(){const n=+nIn.value;nOut.textContent=n+'人';
-const rb=document.querySelector('#rsel button[data-r="5000"]');if(n>50){rb.disabled=true;rb.classList.add('off');if(rush){rush=0;document.querySelectorAll('#rsel button').forEach(x=>x.classList.toggle('on',x.dataset.r==='0'));}}else{rb.disabled=false;rb.classList.remove('off');}document.getElementById('dueT').textContent=n>100?'要相談':(rush?'3日以内':(n<=50?'1週間以内':'2週間以内'));document.getElementById('voiceN').textContent=(n>=50?Math.ceil(n/10):5)+'人';
-if(tk===0){ce.textContent='6分以上の場合は';cs.textContent='要相談';return;}
-const tm=document.querySelector('#tsel button.on').textContent.trim();ce.textContent=n+'人・回答'+tm+(fee?' ＋ フォーム作成':'')+(rush?' ＋ お急ぎ':'')+' =';cs.textContent=yen(BASE+tk*n+fee+rush);}
-document.querySelectorAll('#rsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#rsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');rush=+btn.dataset.r;calc();}));
-document.querySelectorAll('#fsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#fsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');fee=+btn.dataset.f;calc();}));
-document.querySelectorAll('#tsel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#tsel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');tk=+btn.dataset.k;calc();}));
+document.getElementById('dueT').textContent=n<=10?'最短1週間':(n<=20?'最短2週間':'ご相談');
+ce.textContent=n+'人 × 3,000円'+(opt?' ＋ アンケート（お見積り）':'')+' =';cs.textContent=yen(n*3000)+(opt?'〜':'');}
+document.querySelectorAll('#osel button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('#osel button').forEach(x=>x.classList.remove('on'));btn.classList.add('on');opt=+btn.dataset.o;calc();}));
 nIn.addEventListener('input',calc);calc();
 // プランボタンから相談フォームの選択肢を選ぶ
-document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('plan');[...sel.options].forEach(o=>{if(o.text.startsWith('らくらく'))sel.value=o.value;});}));
+document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{const sel=document.getElementById('plan');[...sel.options].forEach(o=>{if(o.text.startsWith(a.dataset.plan))sel.value=o.value;});}));
 // 汎用：見えたら表示・数字カウント・グラフ
 document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.setProperty('--d',(sib.indexOf(el)*0.12)+'s');});
 document.querySelectorAll('.bars .bar').forEach((el,i)=>el.querySelector('.fill').style.setProperty('--d',(i*0.08)+'s'));
@@ -1595,7 +1709,10 @@ const MODALS={
   case:{title:'調査データ（訪日観光客21組）',sel:['#case .cs-kpis','#case .case-bars']},
   deliv:{title:'納品物の見本',sel:['.deliv2']},
   promise:{title:'6つの約束',sel:['.promise']},
-  calc:{title:'お見積り・納期',sel:['#price .formula','#price .calc']}
+  calc:{title:'お見積り・納期',sel:['#price .formula','#price .calc']},
+  privacy:{title:'プライバシーポリシー',sel:['#lg-privacy']},
+  terms:{title:'利用規約',sel:['#lg-terms']},
+  tokusho:{title:'特定商取引法に基づく表記',sel:['#lg-tokusho']}
 };
 const modal=document.getElementById('modal'),mBody=document.getElementById('modalBody'),mTitle=document.getElementById('modalTitle');
 let moved=[];
